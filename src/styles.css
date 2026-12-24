@@ -237,6 +237,7 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 .play-video svg { width: 48% }
 .player :focus-visible:not(button) { outline-offset: -4px }
 .duration { position: absolute; right: 1em; top: .9em; padding: .2em .5em; font: 550 .83em var(--font-mono); background: var(--ink); color: var(--white); border-radius: .3em; pointer-events: none }
+.player [role="alert"] { inset: .5em .5em auto; font: 550 .85rem var(--font-sans); text-align: center }
 .youtube { justify-self: center; font-size: .92em; text-decoration: underline }
 @media (scripting: none) {
   .play-video, .copy, .duration { display: none }
@@ -252,13 +253,13 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 .architecture-map g:nth-of-type(3) rect { fill: var(--honey) }
 .delivery-tall { display: none }
 #faq h2 { font-size: clamp(2.2rem, 4.1vw, 4.2rem) }
-#publish { margin-top: 2em }
-#publish .spread { align-items: start }
+#quickstart details { margin-top: 2em }
+#publish { scroll-margin-top: 4.5em; align-items: start }
 #publish .request { color: var(--ink); --action: #2a46cf; --rule: #19192645 }
 #publish p a { display: inline; text-decoration: underline; text-underline-offset: .17em; color: var(--action) }
 #publish pre { text-wrap: wrap; line-height: 1.65; padding: 1.2em }
 #publish pre code { word-break: normal }
-#publish .spread > div:first-child pre { margin-top: 1.4em; background: #101225; border-radius: .65em; text-wrap: balance }
+#publish > div:first-child pre { margin-top: 1.4em; background: #101225; border-radius: .65em; text-wrap: balance }
 .request { border: 2px solid; border-radius: 1em; background: var(--white); overflow: hidden }
 .request h3 { padding: .9em 1.2em; background: var(--sky); border-bottom: 2px solid; font-size: 1.12em }
 .request h3 code:first-child { color: var(--action); font-weight: 750 }
@@ -458,7 +459,7 @@ footer nav a { font-weight: 450 }
   summary { font-size: .9em }
   .copy { font-size: .84em }
 }
-@media (max-height: 500px) and (min-width: 640px) and (max-width: 900px) {
+@media (max-height: 500px) and (min-width: 540px) and (max-width: 900px) {
   :root { --bar: 3.5rem }
   header nav.frame { padding-top: 0; flex-wrap: nowrap; gap: 1rem }
   header .brand { width: 110px; flex-shrink: 0 }
@@ -467,4 +468,10 @@ footer nav a { font-weight: 450 }
   .player { width: min(100%, 95svh); justify-self: center }
   #walkthrough { scroll-margin-top: 0; padding-top: 1rem }
   .story h2 { font-size: 1.75rem }
+}
+@media (max-height: 500px) and (min-width: 540px) and (max-width: 639px) {
+  header nav.frame { gap: .6rem; padding-inline: .75rem }
+  header .brand { width: 92px }
+  .chapters { font-size: .78rem }
+  header .github { padding: 0 .5em }
 }

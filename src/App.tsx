@@ -15,6 +15,10 @@ const commands = [
 
 function Header() {
   useEffect(() => {
+    // Vite's client-only page can load before the browser has a fragment target.
+    if (import.meta.env.DEV && location.hash && !document.querySelector(":target")) {
+      location.replace(location.hash);
+    }
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".chapters a"));
     const sections = links.map(link => document.querySelector(link.hash)!);
     let active: HTMLAnchorElement | undefined;
@@ -166,9 +170,9 @@ function Quickstart() {
 
 function Publish() {
   return (
-    <details id="publish">
+    <details>
       <summary>Publish an event with the API</summary>
-      <div className="spread">
+      <div className="spread" id="publish">
         <div>
           <p>To try your own requests, follow the <ExternalLink href={`${repo}#run-locally`}>persistent setup</ExternalLink>. Enable an <code>order.created</code> subscription and set <code>EVENTRELAY_PUBLISH_KEY</code> in your shell to a key with <code>events:publish</code> access.</p>
           <p>From the EventRelay checkout, run this example twice. The first request returns <code>202</code>. The second returns <code>200</code> with the original event ID.</p>
@@ -202,13 +206,12 @@ function Questions() {
           <img src="/images/willow.svg" alt="" width="640" height="410" loading="lazy" />
         </div>
         <div className="questions" onClick={({ target, currentTarget }) => {
-          const question = target instanceof Element && target.closest("summary");
-          if (!question) return;
+          const question = target instanceof Element && target.closest("summary")?.closest("details");
+          if (!question || question.open) return;
           const previous = currentTarget.querySelector<HTMLDetailsElement>("details[open]");
-          if (previous && !previous.contains(question)) {
-            previous.open = false;
-            question.scrollIntoView({ block: "nearest", behavior: "instant" });
-          }
+          if (previous) previous.open = false;
+          // Wait for the browser to expand the answer before measuring what fits.
+          requestAnimationFrame(() => question.scrollIntoView({ block: "nearest", behavior: "instant" }));
         }}>
           <details name="faq">
             <summary>What’s a webhook?</summary>

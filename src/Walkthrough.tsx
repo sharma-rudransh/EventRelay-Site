@@ -6,7 +6,7 @@ const hasVideo = Boolean(videoId && /^[\w-]{11}$/.test(videoId));
 const title = `Willow Books ${hasVideo ? "walkthrough" : "preview"}`;
 
 export default function Walkthrough({ guide }: { guide: string }) {
-  const [started, setStarted] = useState(false);
+  const [status, setStatus] = useState<"ready" | "started" | "failed">("ready");
   const preview = useRef<HTMLVideoElement>(null);
   return (
     <section id="walkthrough">
@@ -19,7 +19,7 @@ export default function Walkthrough({ guide }: { guide: string }) {
         </div>
         <div className="player">
           {hasVideo ? (
-            started ? (
+            status === "started" ? (
               <iframe
                 ref={node => node?.focus({ preventScroll: true })}
                 title={title}
@@ -38,16 +38,18 @@ export default function Walkthrough({ guide }: { guide: string }) {
               playsInline
               preload="none"
               poster="/images/willow-poster.webp"
-              onPlay={() => setStarted(true)}
+              onPlay={() => setStatus("started")}
+              onError={() => setStatus("failed")}
             />
           )}
-          {!started && (
-            <button className="play-video" aria-label={`Play ${title}`} onClick={() => {
-              if (hasVideo) setStarted(true);
+          {status !== "started" && (
+            <button className="play-video" aria-label={`${status === "failed" ? "Retry" : "Play"} ${title}`} onClick={() => {
+              if (hasVideo) setStatus("started");
               else {
                 const video = preview.current!;
                 video.focus({ preventScroll: true });
-                void video.play().catch(() => setStarted(true));
+                if (video.error) video.load();
+                void video.play().catch(() => setStatus("failed"));
               }
             }}>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
@@ -55,7 +57,8 @@ export default function Walkthrough({ guide }: { guide: string }) {
               </svg>
             </button>
           )}
-          {!hasVideo && !started && <span className="duration">0:20</span>}
+          {!hasVideo && status === "ready" && <span className="duration">0:20</span>}
+          {status === "failed" && <span role="alert" className="duration">Can’t play video. Press play to retry.</span>}
         </div>
         {hasVideo && <ExternalLink className="youtube" href={`https://www.youtube.com/watch?v=${videoId}`}>Watch on YouTube</ExternalLink>}
       </div>
