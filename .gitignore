@@ -1,0 +1,14 @@
+/media/
+/.review/
+/.hallmark/
+/.impeccable/
+/PRODUCT.md
+/DESIGN.md
+/node_modules/
+/dist/
+.env*
+!.env.example
+*.log
+.vercel/
+.DS_Store
+Thumbs.db

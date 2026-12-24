@@ -1,0 +1,135 @@
+<svg class="play" viewBox="-38 -30 878 570" role="img" aria-label="A black cat throws to a sleepy golden dog. The bounce means a failed webhook delivery. The catch means the retry succeeded." stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(24)">
+      <circle cx="3" cy="3" r="1.1" fill="var(--ink)" />
+    </pattern>
+    <g id="trainer" stroke="var(--ink)" stroke-width="4">
+      <path d="M-18-4Q-4 2 11-4Q15-8 19-2L25 6Q33 12 48 14Q64 17 62 34Q61 44 48 44H-15Q-25 44-24 34L-22 3Q-22-4-18-4Z" fill="var(--white)" />
+      <path d="M-21 7Q-11 11 8 7L-6 29H-22Z" fill="var(--blue)" stroke="none" />
+      <path d="M-23 30Q26 35 62 29Q66 44 51 45H-14Q-27 45-23 30Z" fill="var(--paper)" />
+      <path d="M21 5l-7 8m17-3-6 8m17-4q-8 5-7 16" fill="none" stroke-width="3.2" />
+    </g>
+    <g id="shoe" stroke="var(--ink)" stroke-width="4">
+      <path d="M-20-24 Q-26-7-27 11 Q-28 22-17 24 L44 24 Q58 23 55 8 Q52-6 29-8 L13-17 L13-25 Q-3-19-20-24Z" fill="var(--white)" />
+      <path d="M-25 12 Q5 17 54 12 M14-14l-6 9m16-5-6 8m14-4-5 7" fill="none" stroke-width="3" />
+      <circle cx="-11" cy="-1" r="4" stroke="none" />
+    </g>
+    <g id="paw" fill="var(--white)" stroke="var(--ink)" stroke-width="4">
+      <path d="M-23 8Q-43-15-37-24Q-31-32-17-18C-29-52-10-57-3-33L0-23C2-62 27-54 19-27L16-17C35-47 49-26 32-9L22 6Q18 23-3 21Q-17 21-23 8Z" />
+      <path d="M-15 10Q-6 13 13 9Q24 9 22 17Q23 26-11 25Q-28 24-23 14Q-21 10-15 10Z" />
+      <path d="M-17-15Q-4-10-6-1M0-9l1 6m8-7-1 6" fill="none" stroke="var(--ink)" stroke-width="4" />
+    </g>
+    <g id="eye">
+      <ellipse rx="25" ry="36" fill="var(--white)" stroke="var(--ink)" stroke-width="3.5" />
+    </g>
+    <path id="spark" d="M0-27 Q3-3 19 0 Q2 2 0 27 Q-2 2-19 0 Q-3-2 0-27" />
+  </defs>
+  <g fill="var(--ink)">
+    <ellipse cx="226" cy="498" rx="81" ry="7" />
+    <ellipse transform="translate(98 0)" cx="528" cy="498" rx="129" ry="7" />
+    <g fill="none" stroke="var(--ink)" stroke-width="18">
+      <path id="lLeg" d="M154 350 C151 423 124 421 72 411" />
+      <path id="plant" d="M207 352 Q227 400 239 449" />
+      <path transform="translate(98 0)" d="M498 354 Q469 409 458 463 M565 368 Q571 423 603 463" />
+    </g>
+    <g id="kick" transform="translate(72 411) rotate(68)">
+      <use href="#trainer" />
+    </g>
+    <use href="#trainer" transform="translate(239 447)" />
+    <use href="#shoe" transform="translate(98 0) translate(453 468) scale(-1 1)" />
+    <use href="#shoe" transform="translate(98 0) translate(599 468)" />
+    <path d="M137 289 Q12 307 20 209" fill="none" stroke="var(--ink)" stroke-width="15" />
+    <use href="#paw" transform="translate(20 209) rotate(-15) scale(.78)" />
+    <g id="left">
+      <g id="tail">
+        <path d="M142 353C97 373 19 373 7 331Q4 321 9 315" fill="none" stroke="var(--ink)" stroke-width="23" />
+        <path d="M7 331Q4 321 9 315" fill="none" stroke="var(--paper)" stroke-width="14" />
+      </g>
+      <path d="M132 264Q100 317 116 357Q148 400 234 374Q274 349 254 275Z" />
+      <path d="M179 305Q172 356 209 375Q275 367 244 294Z" fill="var(--paper)" />
+      <path d="M121 295Q84 287 60 308Q79 322 111 314Q83 323 85 338Q117 338 145 309Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="4" />
+      <path d="M99 271Q135 336 242 305L251 282Z" fill="var(--blue)" />
+      <path d="M89 173Q73 65 99 68Q112 66 166 125Q194 118 221 124Q274 56 284 81L281 172Q315 226 281 265C244 315 91 305 72 244Q61 209 89 173Z" />
+      <path d="M102 149L97 95L140 132ZM243 129L269 98L265 155Z" fill="var(--pink)" />
+      <path d="M109 235l-58-13m59 30-62 6m69 9-43 21M285 221l18-13m-16 30 16-3" fill="none" stroke="var(--ink)" stroke-width="4" />
+      <g transform="translate(202 196) rotate(-9) scale(.94 1.08) translate(-208 -231)">
+        <g id="eyesA">
+          <use href="#eye" x="184" y="231" />
+          <use href="#eye" x="232" y="231" />
+          <g id="pupilsA" transform="translate(10 -5)">
+            <ellipse cx="184" cy="231" rx="10" ry="16" />
+            <ellipse cx="232" cy="231" rx="10" ry="16" />
+          </g>
+        </g>
+      </g>
+      <path d="M208 239C179 210 138 237 156 261Q175 284 205 266Q241 283 258 257C270 227 229 215 208 239Z" fill="var(--paper)" />
+      <path d="M193 232q11-6 28-2q0 9-13 15q-13-4-15-13Z" />
+      <path d="M208 240q-3 27-26 11m26-11q10 25 28 5" fill="none" stroke="var(--ink)" stroke-width="4" />
+      <circle cx="190" cy="317" r="13" fill="var(--gold)" />
+      <path d="M190 321v7" fill="none" stroke="var(--ink)" stroke-width="4" />
+    </g>
+    <g transform="translate(98 0)">
+      <g id="right">
+        <path id="reach" d="M529 321 Q393 336 424 243" fill="none" stroke="var(--ink)" stroke-width="16" />
+        <use id="farPaw" href="#paw" transform="translate(424 243) rotate(-47) scale(.75)" />
+        <path id="wag" d="M602 369Q667 362 659 300Q659 287 645 291Q629 298 629 322Q622 336 593 335Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M493 275Q428 344 477 396Q534 423 604 392Q654 356 577 256Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M500 298Q451 384 519 400Q577 398 549 304Z" fill="var(--paper)" />
+        <path d="M462 353Q482 415 596 387Q618 375 621 350Q618 390 584 399Q472 423 462 353Z" fill="url(#dots)" opacity="0.38" />
+        <path d="M483 280L490 309Q567 330 603 284L592 261Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M497 310l10 12-11 17-16-13 5-17Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M489 127Q429 125 434 208Q439 249 472 225L509 147Z" />
+        <path d="M460 192Q456 96 522 91Q574 86 605 134Q641 173 607 243Q588 290 527 292Q465 298 451 253Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M492 107q34-21 65 0l-8 9q-22-9-39 4Z" fill="var(--gold)" />
+        <path id="ear" d="M576 128C619 99 661 153 659 217C659 267 610 271 596 232Q566 142 576 128Z" />
+        <g transform="translate(519 180) rotate(6) scale(.9 .96) translate(-517 -215)">
+          <g id="eyesB">
+            <use href="#eye" x="493" y="215" />
+            <use href="#eye" x="540" y="215" />
+            <g id="pupilsB" transform="translate(-10 -7)">
+              <ellipse cx="493" cy="215" rx="10" ry="17" />
+              <ellipse cx="540" cy="215" rx="10" ry="17" />
+            </g>
+          </g>
+          <path id="squint" d="M473 207l32 10-32 6m86-16-32 10 32 6" fill="none" stroke="var(--ink)" stroke-width="6" opacity="0" />
+          <path id="lids" d="M476 215q12 15 30 1m18 0q16 16 31-2" fill="none" stroke="var(--ink)" stroke-width="5" opacity="0" />
+        </g>
+        <path d="M493 202C433 179 413 232 446 257Q451 292 493 289Q554 293 559 248Q561 206 493 202Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
+        <path d="M440 209Q441 191 477 200Q502 210 469 231Q449 236 440 209Z" />
+        <circle cx="453" cy="208" r="4" fill="var(--white)" />
+        <circle cx="506" cy="231" r="3" fill="var(--ink)" />
+        <circle cx="520" cy="227" r="3" fill="var(--ink)" />
+        <circle cx="516" cy="240" r="3" fill="var(--ink)" />
+        <g id="smile">
+          <path d="M475 256Q506 266 535 245Q516 290 475 256Z" />
+          <path d="M491 263C489 291 520 291 516 258Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" />
+          <path d="M503 263v7" fill="none" stroke="var(--ink)" stroke-width="4" />
+        </g>
+        <ellipse id="oops" cx="501" cy="264" rx="10" ry="13" opacity="0" />
+        <path id="catchArm" d="M572 324 Q527 405 429 307" stroke="var(--ink)" stroke-width="18" fill="none" />
+        <use id="catchPaw" href="#paw" transform="translate(429 307) rotate(-60) scale(.84)" />
+      </g>
+    </g>
+    <path id="tossArm" d="M219 318 Q292 372 321 257" fill="none" stroke="var(--ink)" stroke-width="16" />
+    <use id="tossPaw" href="#paw" transform="translate(321 257) rotate(41) scale(.81)" />
+    <g id="traces" transform="translate(436 99) rotate(-18)" fill="none" stroke="var(--ink)" stroke-width="4">
+      <path d="M-54 4 Q-70 5-85 14 M-52-9 Q-65-9-79-3" />
+    </g>
+    <g transform="translate(98 0)" id="bonk" opacity="0" fill="none" stroke="var(--ink)" stroke-width="5">
+      <path d="M459 82l-28-14m48-3-18-21m131 16 16-27m-6 44 31-13" />
+    </g>
+    <g id="ball" transform="translate(436 99)">
+      <g id="symbol">
+        <circle r="37" fill="var(--red)" />
+        <path d="M-34-11Q-1 10 34-10 M-2-35Q-24-3-2 35" fill="none" stroke="var(--paper)" stroke-width="4" />
+      </g>
+    </g>
+    <g transform="translate(98 0)">
+      <g id="success" opacity="0">
+        <use href="#spark" transform="translate(372 202) scale(.9)" />
+        <use href="#spark" transform="translate(326 255) scale(.6)" />
+        <use href="#spark" transform="translate(359 347) scale(.7)" />
+      </g>
+    </g>
+  </g>
+</svg>
