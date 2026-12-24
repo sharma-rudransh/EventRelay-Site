@@ -15,6 +15,12 @@ try {
     if (!content.includes(`id="${id}"`)) throw new Error(`Missing anchor: #${id}`);
   }
   await writeFile("dist/index.html", html.replace(root, () => `<div id="root">${content}</div>`));
+  const notices = await Promise.all(["react", "react-dom", "scheduler", "tailwindcss", "vite"].map(async name => {
+    const file = name === "vite" ? "LICENSE.md" : "LICENSE";
+    const text = await readFile(`node_modules/${name}/${file}`, "utf8");
+    return `${name}\n\n${text.split(/\r?\n# /)[0].trim()}`;
+  }));
+  await writeFile("dist/THIRD-PARTY-NOTICES.txt", notices.join("\n\n") + "\n");
 } finally {
   await vite.close();
 }

@@ -20,6 +20,8 @@ export function createPose(figure: HTMLElement) {
     const ax = 311 - 25 * wind + 25 * lean, ay = 252 + draw - 38 * lean;
     const bx = 422 + 28 * caught, by = 287 + 39 * caught;
     const sleepy = motion(190, 545) - motion(1390, 1490);
+    part("snooze").setAttribute("opacity", String(sleepy));
+    transform("snooze", `translate(0 ${14 * (1 - sleepy)})`);
     const far = 17 * sleepy + 8 * caught;
 
     transform("left", `translate(184 352) rotate(${7*lean-9*wind+2*sway}) scale(1 ${1+.035*sway-.09*wind}) translate(-184 -352)`);

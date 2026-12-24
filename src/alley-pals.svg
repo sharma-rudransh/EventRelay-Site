@@ -25,6 +25,9 @@
     <path id="spark" d="M0-27 Q3-3 19 0 Q2 2 0 27 Q-2 2-19 0 Q-3-2 0-27" />
   </defs>
   <g fill="var(--ink)">
+    <g id="snooze" opacity="0" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M742 107l14-5-8 20 17-6M763 67l20-4-14 23 21-4M797 16l27 5-30 25 30 5"/>
+    </g>
     <ellipse cx="226" cy="498" rx="81" ry="7" />
     <ellipse transform="translate(98 0)" cx="528" cy="498" rx="129" ry="7" />
     <g fill="none" stroke="var(--ink)" stroke-width="18">

@@ -1,54 +1,63 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import ExternalLink from "./ExternalLink";
 
 const videoId = import.meta.env.VITE_WILLOW_BOOKS_YOUTUBE_ID?.trim();
 const hasVideo = Boolean(videoId && /^[\w-]{11}$/.test(videoId));
+const title = `Willow Books ${hasVideo ? "walkthrough" : "preview"}`;
 
 export default function Walkthrough({ guide }: { guide: string }) {
-  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const preview = useRef<HTMLVideoElement>(null);
   return (
     <section id="walkthrough">
-      <div className="frame spread">
+      <div className="spread">
         <div className="story">
-          <span className="kicker">Dashboard walkthrough</span>
+          <strong>Video {hasVideo ? "walkthrough" : "preview"}</strong>
           <h2>Willow Books</h2>
-          <p>Willow Books submits <code>order.created</code> twice with the same payload and idempotency key. EventRelay returns the original event ID. Only one event appears in the dashboard.</p>
-          <p>In Failure Lab, two separate test events show what happens when the receiver can’t accept a delivery.</p>
-          <details>
-            <summary>Temporary failure: 503 to 200</summary>
-            <p>The test receiver returns <code>503</code> on the first attempt. A retry gets <code>200</code>. Open the event in the dashboard to see both attempts under one delivery ID.</p>
-          </details>
-          <details>
-            <summary>Permanent rejection: 410</summary>
-            <p>The receiver rejects the request with <code>410</code>. Open the dead letter in Inbox and replay it as an owner. The test receiver still rejects it, so the new attempt appears alongside the first.</p>
-          </details>
-          <a className="text-link" href={guide}>Dashboard guide</a>
+          <p>See what happens when a bookstore submits the same order twice, then follow a failed webhook through a retry.</p>
+          <ExternalLink className="text-link external" href={guide}>Dashboard guide</ExternalLink>
         </div>
-        <div className="book">
-          {playing ? (
-            <iframe
-              title="Willow Books: EventRelay dashboard walkthrough"
-              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+        <div className="player">
+          {hasVideo ? (
+            started ? (
+              <iframe
+                ref={node => node?.focus({ preventScroll: true })}
+                title={title}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            ) : <img src="/images/willow-poster.webp" alt="" width="1280" height="720" loading="lazy" />
           ) : (
-            <>
-              <img src="/images/willow.svg" width="640" height="410" alt="" loading="lazy" />
-              {hasVideo && (
-                <button className="primary video" onClick={() => setPlaying(true)}>
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-                    <path d="M4 1l12 8-12 8Z" />
-                  </svg>
-                  Play walkthrough
-                </button>
-              )}
-            </>
+            <video
+              ref={preview}
+              aria-label={title}
+              src="/willow-preview.mp4"
+              controls
+              playsInline
+              preload="none"
+              poster="/images/willow-poster.webp"
+              onPlay={() => setStarted(true)}
+            />
           )}
-          {hasVideo && (
-            <a className="youtube" href={`https://www.youtube.com/watch?v=${videoId}`}>Open walkthrough on YouTube</a>
+          {!started && (
+            <button className="play-video" aria-label={`Play ${title}`} onClick={() => {
+              if (hasVideo) setStarted(true);
+              else {
+                const video = preview.current!;
+                video.focus({ preventScroll: true });
+                void video.play().catch(() => setStarted(true));
+              }
+            }}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                <path d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/>
+              </svg>
+            </button>
           )}
+          {!hasVideo && !started && <span className="duration">0:20</span>}
         </div>
+        {hasVideo && <ExternalLink className="youtube" href={`https://www.youtube.com/watch?v=${videoId}`}>Watch on YouTube</ExternalLink>}
       </div>
     </section>
   );
