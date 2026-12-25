@@ -3,6 +3,7 @@ import AlleyPals from "./AlleyPals";
 import Architecture from "./Architecture";
 import ExternalLink from "./ExternalLink";
 import Walkthrough from "./Walkthrough";
+import reader from "./willow.svg?raw";
 
 const repo = "https://github.com/sharma-rudransh/EventRelay";
 const docs = `${repo}/blob/main/docs`;
@@ -13,7 +14,10 @@ function Header() {
     if (import.meta.env.DEV && location.hash && !document.querySelector(":target")) {
       location.replace(location.hash);
     }
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".chapters a"));
+    const chapters = document.getElementById("chapters")!;
+    const links = Array.from(chapters.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const phone = matchMedia("(max-width: 900px)");
+    const closeMenu = () => chapters.hidePopover?.();
     const sections = links.map(link => document.querySelector(link.hash)!);
     let active: HTMLAnchorElement | undefined;
     function markSection() {
@@ -28,9 +32,11 @@ function Header() {
       active = current;
     }
     markSection();
+    phone.addEventListener("change", closeMenu);
     window.addEventListener("scroll", markSection, { passive: true });
     window.addEventListener("resize", markSection);
     return () => {
+      phone.removeEventListener("change", closeMenu);
       window.removeEventListener("scroll", markSection);
       window.removeEventListener("resize", markSection);
     };
@@ -38,21 +44,71 @@ function Header() {
 
   return (
     <header>
-      <nav aria-label="Project" className="frame flex items-center">
+      <nav aria-label="Project" className="frame flex items-center" onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          event.currentTarget.querySelector<HTMLElement>(".chapters")?.hidePopover?.();
+        }
+      }}>
         <a className="brand" href="#top" aria-label="EventRelay home">
           <img src="/wordmark.svg" alt="EventRelay" width="504" height="160" />
         </a>
-        <div className="chapters flex items-center">
+        <div className="chapters" id="chapters" popover="auto" onClick={event => {
+          if (event.target instanceof Element && event.target.closest("a")) event.currentTarget.hidePopover?.();
+        }}>
           <a href="#delivery-guide">How it works</a>
           <a href="#walkthrough">Video</a>
           <a href="#quickstart">Quickstart</a>
           <a href="#architecture">Architecture</a>
           <a href="#faq">FAQ</a>
+          <ExternalLink className="external" href={`${repo}/tree/main/docs`}>Docs</ExternalLink>
         </div>
-        <ExternalLink className="external" href={`${repo}/tree/main/docs`}>Docs</ExternalLink>
         <ExternalLink href={repo} className="github">GitHub</ExternalLink>
+        <button className="menu-toggle" popoverTarget="chapters" aria-label="Navigation menu">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M3 6H23" />
+            <path d="M3 13H23" />
+            <path d="M3 20H23" />
+          </svg>
+        </button>
       </nav>
     </header>
+  );
+}
+
+function AttemptHistory() {
+  const [rejected, setRejected] = useState(false);
+  return (
+    <div className="log">
+      <img src="/images/airmail.svg" alt="" width="206" height="132" />
+      <h3>Attempt history</h3>
+      <fieldset className="scenarios">
+        <legend>Failure Lab examples</legend>
+        <label>
+          <input type="radio" name="failure" checked={!rejected} onChange={() => setRejected(false)} />
+          Temporary<span> failure</span>
+        </label>
+        <label>
+          <input type="radio" name="failure" checked={rejected} onChange={() => setRejected(true)} />
+          Permanent<span> rejection</span>
+        </label>
+      </fieldset>
+      <div role="status" aria-atomic="true">
+        <ol>
+          <li>
+            <span>First attempt</span>
+            <strong>{rejected ? <><code>410</code> Gone</> : <><code>503</code> Service Unavailable</>}</strong>
+          </li>
+          <li className={rejected ? "stopped" : undefined}>
+            <span>{rejected ? "No automatic retry" : "Automatic retry"}</span>
+            <strong>{rejected ? "Dead-letter inbox" : <><code>200</code> OK</>}</strong>
+          </li>
+        </ol>
+        <div className="outcome">
+          {rejected ? "1 attempt" : "2 attempts"}
+          <strong key={String(rejected)}>{rejected ? "Dead letter" : "Delivered"}</strong>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -61,38 +117,25 @@ function Delivery() {
     <section id="delivery-guide" className="frame">
       <div className="delivery-intro">
         <h2>One event. <span>Many endpoints.</span></h2>
-        <p>EventRelay saves your event in PostgreSQL with a delivery for each matching subscription. A <code>202</code> confirms acceptance. Each endpoint still has to respond.</p>
+        <p>A <code>202</code> means EventRelay saved your event. Each matching subscription gets its own delivery, so one slow endpoint won’t hold up the others.</p>
       </div>
       <div className="spread">
-        <div className="log">
-          <img src="/images/airmail.svg" alt="" width="206" height="132" loading="lazy" />
-          <h3>Attempt history</h3>
-          <p>Failure Lab example</p>
-          <ol>
-            <li>
-              <span>First attempt</span>
-              <strong><code>503</code> Service Unavailable</strong>
-            </li>
-            <li>
-              <span>Automatic retry</span>
-              <strong><code>200</code> OK</strong>
-            </li>
-          </ol>
-          <div className="outcome">One delivery, two attempts.</div>
-        </div>
+        <AttemptHistory />
         <div>
           <ol className="steps">
             <li>
+              <span className="step-track" aria-hidden="true" />
               <h3>Sign each request</h3>
-              <p>A worker signs the payload and timestamp. The receiver can verify the signature and use the delivery ID to spot duplicates.</p>
+              <p>A worker signs the payload and timestamp. Your server can verify the sender and use the delivery ID to spot duplicates.</p>
             </li>
             <li>
+              <span className="step-track" aria-hidden="true" />
               <h3>Retry the delivery that failed</h3>
-              <p>A timeout or <code>503</code> can trigger retries for up to two hours. Other endpoints keep going. The dashboard records each attempt and its outcome.</p>
+              <p>After a timeout or <code>503</code>, EventRelay can retry for up to two hours. The dashboard shows every attempt and its outcome.</p>
             </li>
             <li>
               <h3>Replay a dead letter</h3>
-              <p>A permanent rejection or an expired retry window sends the delivery to the dead-letter inbox. After a fix, an owner can replay eligible deliveries to their original destinations.</p>
+              <p>A <code>410</code> or an expired retry window sends the delivery to the dead-letter inbox. After a fix, an owner can replay eligible deliveries to their original endpoints.</p>
             </li>
           </ol>
           <a className="text-link" href="#architecture">See the architecture</a>
@@ -130,13 +173,12 @@ function Quickstart() {
       <div id="publish" className="frame spread">
         <div>
           <h2>Run it locally<span>.</span></h2>
-          <p>The demo submits the same order twice. You should see one delivery before the demo removes its containers, volumes and app image.</p>
+          <p>The demo submits one order twice, checks for a single delivery, then removes its containers, volumes and app image.</p>
           <ul className="requirements">
             <li>Git</li>
             <li>Node.js 24.20+ (24.x)</li>
             <li>Docker running with Compose support for <code>up <span className="whitespace-nowrap">--wait</span> <span className="whitespace-nowrap">--wait-timeout</span></code></li>
           </ul>
-          <ExternalLink className="text-link external" href={`${docs}/quickstart.md`}>Full quickstart</ExternalLink>
         </div>
         <div className="terminal">
           <fieldset className="platforms">
@@ -145,6 +187,7 @@ function Quickstart() {
               <label key={os}>
                 <input type="radio" name="platform" className="sr-only" value={os}
                   checked={platform === os} onChange={() => { setPlatform(os); setFeedback(null); }} />
+                <span className={`brand-icon ${os}`} aria-hidden="true" />
                 {os}
               </label>
             ))}
@@ -170,11 +213,12 @@ function Quickstart() {
               );
             })}
           </ol>
-          <span role="status" className={feedback?.copied === false ? "copy-error" : "sr-only"}>
-            {feedback && (feedback.copied ? `Command ${feedback.line + 1} copied.` : `Copy unavailable. Select command ${feedback.line + 1} and copy it manually.`)}
+          <span role="status" className={!feedback ? "sr-only" : feedback.copied ? "copy-reply" : "copy-error"}>
+            {feedback && (feedback.copied ? <>Copied!<span className="sr-only"> Command {feedback.line + 1}.</span></> : `Copy unavailable. Select command ${feedback.line + 1} and copy it manually.`)}
           </span>
           <noscript>For Windows PowerShell use <code>npm.cmd run demo</code> as the last command.</noscript>
         </div>
+        <ExternalLink className="text-link external" href={`${docs}/quickstart.md`}>Full quickstart</ExternalLink>
       </div>
     </section>
   );
@@ -201,7 +245,7 @@ function Questions() {
       <div className="frame spread">
         <div>
           <h2>Common questions</h2>
-          <img src="/images/willow.svg" alt="" width="640" height="410" loading="lazy" />
+          <div className="reader" aria-hidden="true" dangerouslySetInnerHTML={{ __html: reader }} />
         </div>
         <div className="questions" onClick={({ target, currentTarget }) => {
           const question = target instanceof Element && target.closest("summary")?.closest("details");
@@ -210,13 +254,13 @@ function Questions() {
           if (previous) previous.open = false;
         }}>
           <Question title="What’s a webhook?">
-            <p>It’s an HTTP request one app sends to another when something happens. For example, a bookstore can tell its warehouse about a new order without the warehouse repeatedly checking for orders.</p>
+            <p>A webhook is an HTTP request one app sends to another when something happens. When a customer places an order, the bookstore can notify its warehouse right away instead of making it check for new orders.</p>
           </Question>
           <Question title="Can I keep the dashboard after the demo?">
-            <p>The demo cleans up automatically. To keep a local account and delivery history, run <code>./bootstrap.sh</code> on Linux or macOS, or <code>.\bootstrap.ps1</code> in Windows PowerShell. Follow the prompts, then sign in at <code>http://127.0.0.1:3000</code>.</p>
+            <p>The demo deletes its data when it finishes. For a persistent dashboard, run <code>./bootstrap.sh</code> on Linux or macOS, or <code>.\bootstrap.ps1</code> in Windows PowerShell. Follow the prompts, then sign in at <code>http://127.0.0.1:3000</code>.</p>
           </Question>
           <Question title="Why did I get a 202 but no delivery?">
-            <p>The API accepts events even if no subscription matches. In Events, look up the event ID. If there are no deliveries, check that the subscription matched the event type and was enabled when you published. Enabling it later won’t send past events.</p>
+            <p>A <code>202</code> confirms that EventRelay saved the event. Look up its ID in Events. If there are no deliveries, check that a subscription matched the event type and was enabled when you published. Enabling it later won’t send past events.</p>
           </Question>
           <Question title="Can the same order arrive twice?">
             <p>Yes. If the receiver saves an order but its reply gets lost, EventRelay can retry. Record <code>X-EventRelay-Delivery-Id</code> in the same transaction as the order update. Acknowledge a repeated ID without applying the update again.</p>
@@ -237,15 +281,12 @@ export default function App() {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
-        target.classList.replace("awaiting-reveal", "revealed");
+        target.classList.add("revealed");
         observer.unobserve(target);
       }
     }, { rootMargin: "0px 0px 8px" });
     document.querySelectorAll(".delivery-intro, .log, .steps li, #walkthrough .spread, #quickstart .spread > div, #architecture, #faq .spread > div, footer .frame")
-      .forEach(el => {
-        el.classList.add("awaiting-reveal");
-        observer.observe(el);
-      });
+      .forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -304,9 +345,9 @@ export default function App() {
             </nav>
             <nav aria-label="Contact Rudransh">
               <strong>Connect</strong>
-              <ExternalLink href="https://github.com/sharma-rudransh">GitHub profile</ExternalLink>
-              <ExternalLink href="https://www.linkedin.com/in/rudransh-sharma-860489338">LinkedIn</ExternalLink>
-              <a href="mailto:rudransh.sharma.in@gmail.com">Email</a>
+              <ExternalLink href="https://github.com/sharma-rudransh"><span className="brand-icon profile" aria-hidden="true" />GitHub profile</ExternalLink>
+              <ExternalLink href="https://www.linkedin.com/in/rudransh-sharma-860489338"><span className="brand-icon linkedin" aria-hidden="true" />LinkedIn</ExternalLink>
+              <a href="mailto:rudransh.sharma.in@gmail.com"><span className="brand-icon email" aria-hidden="true" />Email</a>
             </nav>
           </div>
           <a className="back" href="#top" aria-label="Back to top" />

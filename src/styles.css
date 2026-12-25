@@ -79,36 +79,73 @@ header nav { height: var(--bar) }
 .brand { width: clamp(136px, 11vw, 152px); margin-right: auto }
 .brand img { width: 100%; height: auto }
 nav, .chapters { gap: clamp(1rem, 2.15vw, 2.5rem); font-size: 1.03rem }
-.chapters [aria-current] { color: var(--action); text-decoration: underline 2px; text-underline-offset: .35em }
+.menu-toggle { display: none }
+.chapters {
+  display: flex;
+  align-items: center;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+.chapters a { position: relative }
+.chapters [aria-current] { color: var(--action); text-decoration: none }
+.chapters [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% + .78em) 0 auto;
+  height: .25em;
+  background: currentColor;
+  border-radius: 90% 50% 80% 20%;
+  rotate: -1.5deg;
+}
 nav .external { gap: .2em }
-.github, .primary, .pause, .back { border-radius: 2em; border: 2px solid var(--ink) }
-.github { padding: .35em 1.1em; background: var(--white); color: var(--ink) }
+.github, .primary, .pause, .trace, .back { border-radius: 2em; border: 2px solid var(--ink) }
+.github { padding: .35em 1em; gap: .45em; background: var(--white); color: var(--ink) }
+.github::before, .brand-icon {
+  content: "";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.github::before, .profile { --icon: url("/images/brands/github.svg"); width: 1.25em; height: 1.25em }
+.linkedin { --icon: url("/images/brands/linkedin.svg") }
+.email { --icon: url("/images/brands/envelope.svg") }
+.macOS { --icon: url("/images/brands/apple.svg"); translate: 0 -.06em }
+.Windows { --icon: url("/images/brands/windows.svg"); width: 1em; height: 1em }
+.Linux { --icon: url("/images/brands/tux.svg"); width: 1.25em; height: 1.25em }
 .github, .primary { box-shadow: 0 4px var(--ink) }
 .primary { background: var(--action); color: var(--white); padding: .79em 1.44em }
 .primary svg { color: var(--honey) }
 .github:hover, .primary:hover { color: var(--ink); background: var(--honey); text-decoration: none }
 .primary:hover svg { color: inherit }
 
-/* Each transition uses one row of the wave sprite. */
+/* Overlap the next color so rounding a mask to device pixels can't expose a seam. */
 .opening, #walkthrough, #quickstart, #faq { position: relative }
 .opening { padding-bottom: var(--wave) }
 .opening::after, #walkthrough::before, #walkthrough::after, #quickstart::after, #faq::before, #faq::after {
   content: "";
   position: absolute;
-  inset: auto 0 -1px;
+  inset: auto 0 -3px;
   height: var(--wave);
   background: var(--paper);
-  mask: url("/images/wave.svg") top/100% 600% no-repeat;
-  clip-path: inset(1px 0 0);
+  mask: url("/images/wave.svg") 0 var(--row, 0%) / 100% 600% no-repeat,
+        linear-gradient(black 0 0) bottom / 100% 4px no-repeat;
+  clip-path: inset(2px 0 0);
   pointer-events: none;
 }
-#walkthrough::before, #faq::before { bottom: calc(100% - 1px); background: inherit }
+#walkthrough::before, #faq::before { bottom: calc(100% - 3px); background: inherit }
 #walkthrough::after, #faq::after { background: var(--night) }
-#walkthrough::before { mask-position: 0 20% }
-#walkthrough::after { mask-position: 0 40% }
-#quickstart::after { mask-position: 0 60% }
-#faq::before { mask-position: 0 80% }
-#faq::after { mask-position: 0 100% }
+#walkthrough::before { --row: 20% }
+#walkthrough::after { --row: 40% }
+#quickstart::after { --row: 60% }
+#faq::before { --row: 80% }
+#faq::after { --row: 100% }
 .hero, .spread { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) }
 .hero { min-height: min(74svh, 820px); padding-block: 2.5rem max(5svh, 3.5rem) }
 h1, h2, .log h3 {
@@ -124,14 +161,14 @@ p { text-wrap: pretty }
 .hero p { font-size: clamp(1.08rem, 1.5vw, 1.4rem); max-width: min(91%, 43ch); margin: 2em 0 1.6em }
 .actions { gap: clamp(1.4rem, 2.4vw, 2.7rem); font-size: clamp(1rem, 1.28vw, 1.24rem) }
 .play { width: 100%; overflow: visible }
-.pause, .back { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid }
+.pause, .trace, .back { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid }
 .pause { position: absolute; bottom: 0; right: 3% }
-.pause:hover { background: var(--honey) }
+.pause:hover, .trace:hover { background: var(--honey) }
 figcaption { gap: .5rem; min-height: 44px; font-size: clamp(.98rem, 1.22vw, 1.18rem) }
 figcaption strong { font-weight: 660 }
 #delivery { margin-left: .32rem; border-left: 1px solid var(--rule); padding-left: .82rem; line-height: 1.1; min-width: 6.2em }
 
-/* The example is a written record of the two attempts, not live traffic. */
+/* Failure Lab examples */
 section { font-size: clamp(1.06rem, 1.3vw, 1.23rem) }
 h2 { font-size: clamp(2.7rem, 4.55vw, 4.7rem); line-height: 1.06 }
 h3 { font-weight: 680; font-size: 1.34em; line-height: 1.16; letter-spacing: -.025em }
@@ -144,6 +181,7 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 .delivery-intro span { display: inline-block; color: var(--action) }
 .delivery-intro p { max-width: 65ch; margin-inline: auto }
 .log {
+  container-type: inline-size;
   position: relative;
   width: 93%;
   margin-inline: auto;
@@ -156,9 +194,26 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 }
 .log img { position: absolute; width: 34%; top: -2.8em; right: -.6em; transform: rotate(4deg) }
 .log h3 { font-size: 1.75em }
-.log p, .log li span { font-size: .9em; color: #515169 }
-.log p { margin-top: .25em }
-.log ol { margin-block: 1.35em; padding-block: 1.4em; border-block: 1.5px dashed var(--rule) }
+.scenarios legend, .log li span { font-size: .9em; color: #515169 }
+.scenarios { margin-top: .25em; min-width: 0 }
+.scenarios legend { margin-bottom: .5em }
+.scenarios label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: .9em;
+  font-weight: 570;
+}
+.scenarios label + label { margin-left: 1.25em }
+.scenarios label:has(:checked), .scenarios label:hover { color: var(--action) }
+.scenarios span { margin-left: .24em }
+.scenarios input { width: 1.1em; height: 1.1em; margin-right: .4em; accent-color: var(--action); cursor: pointer }
+@media (forced-colors: none) {
+  .scenarios input { appearance: none; border: 1.6px solid; border-radius: 50% 47% 50% 48%; color: inherit }
+  .scenarios input:checked { background: currentColor; box-shadow: inset 0 0 0 3px var(--white) }
+}
+.log ol { margin-block: .5em 1em; padding-block: 1.2em; border-block: 1.5px dashed #1919266b }
 .log li { position: relative; padding-left: 2.6em }
 .log li + li { margin-top: 1.3em }
 .log li:first-child::after {
@@ -184,12 +239,37 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
   background-color: var(--pink);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M5 15 15 5' stroke='%23191926' stroke-width='2.6'/%3E%3C/svg%3E");
 }
-.log strong { display: block; font-size: 1.13em; font-weight: 630 }
-.log code { font-weight: 700; margin-right: .25em }
-.outcome { font-weight: 620; color: var(--action) }
-.steps { counter-reset: step }
+.log .stopped::before {
+  background-color: var(--honey);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 4H18V16H2ZM2 4L10 11L18 4' fill='none' stroke='%23191926' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.log li strong { display: block; font-size: 1.13em; font-weight: 630 }
+.log code { font-weight: 700; line-height: 1; margin-right: .25em }
+.outcome { display: flex; justify-content: space-between; align-items: center; font-weight: 600 }
+.outcome strong {
+  border: 3px double;
+  border-radius: .3em;
+  padding: .28em .64em;
+  rotate: -5deg;
+  text-transform: uppercase;
+  font: 780 1.02em/1.3 var(--font-mono);
+  letter-spacing: .07em;
+  color: #09694e;
+}
+.log:has(.stopped) .outcome strong { color: #b0301d; rotate: -3deg }
+.steps { --marker: 1.3em; counter-reset: step }
 .steps li { position: relative; padding-left: 3.6em; counter-increment: step }
-.steps li + li { margin-top: 1.8em }
+.steps li:not(:last-child) { padding-bottom: 1.8em }
+.step-track {
+  position: absolute;
+  top: calc(2 * var(--marker) + .25em);
+  bottom: .25em;
+  left: calc(.975 * var(--marker));
+  translate: -50% 0;
+  width: 5px;
+  background: var(--action);
+  mask: radial-gradient(circle, #000 2px, transparent 2.5px) center top / 100% 11px repeat-y;
+}
 .steps li::before {
   content: counter(step);
   position: absolute;
@@ -201,7 +281,7 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  font: 800 1.3em var(--font-display);
+  font: 800 var(--marker) var(--font-display);
   transform: rotate(-9deg);
 }
 .steps li:nth-child(2)::before { background: var(--sky); transform: rotate(7deg) }
@@ -217,7 +297,7 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 }
 #walkthrough .spread { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1rem 5vw }
 .story { grid-column: 2; grid-row: 1 }
-.story strong { display: block; font-weight: 600; margin-bottom: .65em }
+.story h2 span { display: inline-block; color: var(--action) }
 .player {
   grid-area: 1 / 1;
   position: relative;
@@ -230,9 +310,11 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 .player :is(iframe, video, img) { width: 100%; height: auto; aspect-ratio: 16 / 9 }
 .play-video {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.play-video span {
   width: clamp(48px, 5.2vw, 80px);
   aspect-ratio: 1;
   display: grid;
@@ -242,32 +324,32 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
   background: var(--ink);
   color: var(--paper);
 }
-.play-video:hover { background: var(--action) }
+.play-video:is(:hover, :focus-visible) span { background: var(--action) }
 .play-video svg { width: 48% }
-.player :focus-visible:not(button) { outline-offset: -4px }
-.duration { position: absolute; right: 1em; top: .9em; padding: .2em .5em; font: 550 .83em var(--font-mono); background: var(--ink); color: var(--white); border-radius: .3em; pointer-events: none }
+.player :focus-visible { outline-offset: -5px }
+.duration { position: absolute; right: .6em; bottom: .5em; padding: .2em .5em; font: 550 .83em var(--font-mono); background: var(--ink); color: var(--white); border-radius: .3em; pointer-events: none }
 .player [role="alert"] { inset: .5em .5em auto; font: 550 .85rem var(--font-sans); text-align: center }
 .youtube { justify-self: center; font-size: .92em; text-decoration: underline }
 @media (scripting: none) {
-  .play-video, .copy, .duration, button.trace, .terminal .platforms, .terminal .shell-hint { display: none }
+  .play-video, .copy, .duration, button.trace, .terminal .platforms, .terminal .shell-hint, .scenarios label { display: none }
 }
 /* Architecture and common questions */
-#architecture { padding-block: calc(var(--space) * .8) calc(var(--space) + var(--wave) / 2) }
-#architecture { text-align: center }
-#architecture p { max-width: 68ch; margin-inline: auto }
-.architecture-map { margin: 2em auto 0; max-width: 72rem; scroll-margin-bottom: 1rem }
+#architecture { text-align: center; padding-block: calc(var(--space) * .8) calc(var(--space) + var(--wave) / 2) }
+#architecture > p { max-width: 68ch; margin-inline: auto }
+.architecture-map { margin: 2em auto 0; max-width: 72rem }
 .architecture-map > svg { width: 100%; height: auto }
-.architecture-map rect { fill: var(--white) }
-.architecture-map g:is(:nth-of-type(2), :nth-of-type(4)) rect { fill: var(--sky) }
-.architecture-map g:nth-of-type(3) rect { fill: var(--honey) }
-.architecture-map [data-result="Delivered"] rect { fill: #a5e5c9 }
-.architecture-map [data-result="Timed out"] rect { fill: var(--pink) }
-.architecture-map [data-result^="Retry"] rect { fill: var(--honey) }
-.packet { stroke: var(--action); stroke-width: 5 }
-#architecture [role="status"] { margin-block: 1.5em 1em; min-height: 3.04em; align-content: center }
-.trace { display: inline-flex; align-items: center; justify-content: center; min-width: 12em; gap: .6em; font-size: 1rem; font-weight: 600 }
-.trace:hover svg { color: inherit }
-#architecture .text-link { display: flex; width: fit-content; margin-inline: auto }
+.mail-flag { transform: rotate(88deg) }
+[data-result="Delivered"] .mail-flag { transform: rotate(0) }
+.trace-caption { display: flex; align-items: center; gap: 1em; max-width: 60ch; margin: 1em auto 0; padding-left: calc(44px + 1em) }
+.trace-caption p { margin: 0; flex: 1; min-height: 3.04em; align-content: center; font-weight: 550 }
+.trace { flex: none }
+#architecture .text-link { display: flex; width: fit-content; margin: .6em auto 0 }
+@media (min-width: 901px) and (max-height: 800px) {
+  #architecture { padding-top: clamp(2rem, 6svh, 3rem) }
+  .architecture-map { margin-top: 1em; max-width: clamp(54rem, 148svh, 72rem) }
+  .trace-caption { margin-top: .25em }
+  .trace-caption p { min-height: 44px }
+}
 .delivery-tall { display: none }
 #faq h2 { font-size: clamp(2.2rem, 4.1vw, 4.2rem); text-align: center }
 #faq { background: var(--sky) }
@@ -279,7 +361,8 @@ code { font-family: var(--font-mono); font-size: .89em; font-weight: 550; overfl
 /* Let answers use the space around the illustration before pushing the footer down. */
 #faq .spread > div:first-child { padding-block: calc(var(--space) * .75) }
 .questions { padding-block: 1em; overflow-anchor: none }
-#faq img { width: min(95%, 24rem); margin: 1.4em auto 0 }
+.reader { width: min(95%, 24rem); margin: 1.4em auto 0 }
+.reader svg { overflow: visible }
 details { border-bottom: 1.5px solid var(--rule) }
 details:first-of-type { border-top: 1.5px solid var(--rule) }
 summary { list-style: none; display: flex; align-items: center; padding-block: 1em; font-weight: 650; gap: .7em }
@@ -293,6 +376,10 @@ summary::after {
               linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
 }
 details[open] summary::after { background-size: 100% 2px, 2px 0 }
+details[open] summary { color: var(--action) }
+@media (hover: hover) {
+  summary:hover { color: var(--action) }
+}
 details[open] { padding-bottom: 1.2em }
 .answer { overflow: hidden }
 .answer p { margin-top: 0; max-width: 62ch }
@@ -303,7 +390,9 @@ details[open] { padding-bottom: 1.2em }
 #quickstart, footer { background: var(--night); color: var(--paper); --action: var(--honey); --rule: #d9edff54 }
 #quickstart ::selection, footer ::selection { color: var(--ink) }
 #quickstart { padding-block: calc(var(--space) * .8) calc(var(--space) * .8 + var(--wave)) }
-#quickstart > .spread { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 5vw }
+#quickstart > .spread { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 0 5vw }
+#quickstart .spread > :first-child { align-self: end }
+#quickstart .text-link { justify-self: start; align-self: start }
 #quickstart h2 span, .copy, #quickstart .text-link { color: var(--honey) }
 .requirements { margin-top: 1.2em }
 .requirements li { position: relative; padding-left: 1.6em; margin-top: .5em }
@@ -319,6 +408,7 @@ details[open] { padding-bottom: 1.2em }
   rotate: -45deg;
 }
 .terminal {
+  grid-area: 1 / 2 / 3;
   --inset: 1.2em;
   position: relative;
   margin-top: clamp(5rem, 7.5vw, 8rem);
@@ -348,8 +438,9 @@ details[open] { padding-bottom: 1.2em }
   background: #ffffff08;
 }
 .platforms label {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: .4em;
   min-height: 52px;
   min-width: 44px;
   margin-bottom: -1px;
@@ -380,6 +471,27 @@ details[open] { padding-bottom: 1.2em }
 .copy:hover, #quickstart .text-link:hover { color: var(--white) }
 .copy[data-copied="true"] { color: var(--ink); background: #92dec1 }
 .copy-error { color: var(--honey); font-size: .9em }
+.copy-reply {
+  position: absolute;
+  right: calc(8% + clamp(8rem, 11.5vw, 11.5rem));
+  bottom: calc(100% + 1.25em);
+  background: var(--paper);
+  color: var(--ink);
+  padding: .35em .95em;
+  border-radius: 50%;
+  rotate: -6deg;
+  font-weight: 650;
+}
+.copy-reply::after {
+  content: "";
+  position: absolute;
+  right: -.36em;
+  bottom: .34em;
+  width: 1em;
+  height: .75em;
+  background: inherit;
+  clip-path: polygon(0 0,100% 95%,0 76%);
+}
 footer .frame {
   display: grid;
   grid-template-columns: 1fr minmax(18rem, 1fr) auto;
@@ -394,24 +506,36 @@ footer img { filter: brightness(0) invert(.98) }
 footer nav { display: grid; justify-items: start; gap: 0; font-size: 1rem }
 footer nav strong { color: var(--honey); margin: .65em 0 .55em }
 footer nav a { font-weight: 450 }
+footer nav a:hover { color: var(--honey) }
+.back { place-self: end }
 .back::after { rotate: -90deg; font-size: 1.4rem }
 .back:hover { background: var(--honey); color: var(--ink); border-color: var(--honey) }
 
 @keyframes rise {
-  from { opacity: 0; translate: 0 .9rem; scale: .985 }
+  from { opacity: .55; translate: 0 .75rem }
 }
 @keyframes change {
   from { opacity: .2; translate: 0 .25em }
+}
+@keyframes postmark {
+  from { scale: 1.25; opacity: 0 }
 }
 @keyframes draw {
   from { clip-path: inset(0 100% 0 0) }
   to { clip-path: inset(0) }
 }
-@keyframes travel {
-  from { stroke-dashoffset: 0 }
-  to { stroke-dashoffset: -1 }
+@keyframes follow {
+  from { background-position-y: 100% }
+  to { background-position-y: 0% }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .step-track {
+      background: linear-gradient(var(--action) 50%, #b8b4c1 50%) 0 100% / 100% 200%;
+      animation: follow linear both;
+      animation-timeline: view(block 55% 44%);
+    }
+  }
   details {
     --expand: .36s cubic-bezier(.22,.75,.25,1);
     transition: padding-bottom var(--expand);
@@ -426,14 +550,25 @@ footer nav a { font-weight: 450 }
   details:not([open]) .answer { opacity: 0; translate: 0 -.35em }
   summary::after { transition: background-size .24s ease }
   .platforms label { transition: color .2s, border-color .2s }
-  .architecture-map [role="status"] span, .copy-error { display: block }
-  .shell-hint, .terminal li:last-child, .copy-error, .architecture-map [role="status"] span { animation: change .23s ease-out }
-  .packet { stroke-width: 10; stroke-dasharray: .001 1.1; animation: travel 1.45s .15s ease-in-out both }
-  .architecture-map[data-paused="true"] .packet { animation-play-state: paused }
-  .architecture-map rect { transition: fill .24s }
+  .trace-caption span, .copy-error { display: block }
+  .shell-hint, .terminal li:last-child, .copy-error, .trace-caption span, .copy-reply { animation: change .23s ease-out }
+  .outcome strong { animation: postmark .2s ease-out }
+  .mail-flag { transition: transform .35s cubic-bezier(.2,.8,.25,1), fill .22s }
   html { scroll-behavior: smooth }
   h1 svg { animation: draw .55s .15s ease-in-out backwards }
-  .awaiting-reveal:not(:focus-within) { opacity: 0 }
+  .reader-head { transition: transform .32s ease-out, translate .32s ease-out; transform-origin: 313px 143px; transform: rotate(-6deg) }
+  .pupil { transition: translate .2s ease-out }
+  #faq:has(details:nth-child(1)[open]) { --look: -2 }
+  #faq:has(details:nth-child(2)[open]) { --look: -1 }
+  #faq:has(details:nth-child(3)[open]) { --look: 0 }
+  #faq:has(details:nth-child(4)[open]) { --look: 1 }
+  #faq:has(details:nth-child(5)[open]) { --look: 2 }
+  #faq:has(details[open]) .reader-head {
+    translate: 0 calc(-12px + var(--look) * 5px);
+    transform: rotate(calc(var(--look) * 5deg));
+  }
+  #faq:has(details[open]) .pupil { translate: 10px calc(-14px + var(--look) * 5px) }
+  .chapters [aria-current]::after { animation: draw .22s ease-out }
   .revealed:not(.questions), .questions.revealed > details {
     animation: rise .48s cubic-bezier(.2,.7,.2,1) backwards;
   }
@@ -442,16 +577,14 @@ footer nav a { font-weight: 450 }
   .revealed > details:nth-child(4) { animation-delay: 135ms }
   .revealed > details:nth-child(5) { animation-delay: 180ms }
   .revealed:focus-within, .questions.revealed > details:focus-within { animation-duration: 0s; animation-delay: 0s }
-  .primary, .github, .pause, .back, .copy, summary { transition: background-color .18s, color .18s, box-shadow .18s, translate .18s }
-  a::after, .log img, .play-video { transition: transform .25s ease-out }
+  .primary, .github, .pause, .trace, .back, .copy, summary { transition: background-color .18s, color .18s, box-shadow .18s, translate .18s }
+  a::after, .log img, .play-video span { transition: transform .25s ease-out, background-color .18s }
   .external:hover::after, .actions a:hover::after, .back:hover::after { transform: translateX(3px) }
   .primary:active, .github:active { translate: 0 4px; box-shadow: none }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .log { transition: transform .3s ease-out, box-shadow .3s ease-out }
-  .log:hover { transform: rotate(-.5deg) translateY(-4px); box-shadow: 4px 10px 0 var(--ink) }
-  .log:hover img { transform: translate(3px, -6px) rotate(-2deg) }
-  .play-video:hover { transform: scale(1.08) }
+  .log:is(:hover,:focus-within) img { transform: translate(3px, -6px) rotate(-2deg) }
+  .play-video:hover span { transform: scale(1.08) }
   :is(.github, .primary):hover:not(:active) { translate: 0 -2px; box-shadow: 0 6px var(--ink) }
 }
 @media (max-width: 1100px) {
@@ -459,20 +592,73 @@ footer nav a { font-weight: 450 }
   .github { padding: .42em .9em }
   .log { padding-inline: 1.25em; width: 100% }
   .log img { top: -3.55em }
-  .log strong { font-size: 1em }
+  .log li strong { font-size: 1em }
   .spread { gap: 4.5vw }
 }
 @media (max-width: 900px) {
-  :root { --bar: 6rem }
   .frame { max-width: 690px }
-  header nav.frame { flex-wrap: wrap; gap: 0 1.25rem; padding-top: .25rem; padding-inline: max(1rem, 4vw); max-width: 100% }
-  .chapters { order: 1; width: 100%; justify-content: space-between; gap: .25rem; font-size: clamp(.8125rem, 4.05vw, 1rem) }
-  .hero, .spread, #walkthrough .spread, #quickstart .spread, #faq .spread { grid-template-columns: minmax(0, 1fr) }
+  header nav.frame { gap: .75rem; padding-inline: max(1rem, 4vw); max-width: 100% }
+  .brand { width: min(38vw, 144px) }
+  header .github { padding: .3em .8em; flex: none }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-right: -.4rem;
+  }
+  .menu-toggle path { transform-origin: center }
+  .chapters:not(:popover-open) { display: none }
+  .chapters:popover-open {
+    position: fixed;
+    inset: calc(var(--bar) + .5rem) max(1rem, 4vw) auto auto;
+    width: min(20rem, 100% - 2rem);
+    max-height: calc(100dvh - var(--bar) - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 4px var(--ink);
+    border-radius: 1rem;
+    padding: .45rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    font-size: 1.1rem;
+  }
+  .chapters:popover-open::backdrop { top: var(--bar); background: #19192626 }
+  .chapters a { min-height: 50px; flex-shrink: 0 }
+  .chapters a + a { border-top: 1px solid var(--rule) }
+  .chapters .external { justify-content: space-between; padding-right: 0 }
+  .chapters [aria-current]::after { inset: auto 0 auto auto; width: .55em; height: .55em; border-radius: 50% }
+  .chapters:popover-open ~ .menu-toggle { background: var(--honey) }
+  .chapters:popover-open ~ .menu-toggle path:first-child { transform: rotate(45deg) translateY(7px) }
+  .chapters:popover-open ~ .menu-toggle path:nth-child(2) { opacity: 0 }
+  .chapters:popover-open ~ .menu-toggle path:last-child { transform: rotate(-45deg) translateY(-7px) }
+  @supports not selector(:popover-open) {
+    .menu-toggle { display: none }
+    header nav.frame { height: auto; flex-wrap: wrap; row-gap: 0; padding-top: .5rem }
+    .chapters { order: 1; width: 100%; overflow-x: auto }
+    :root { --bar: 6.25rem }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-toggle path { transition: transform .2s, opacity .15s }
+    .chapters:popover-open { animation: change .16s ease-out }
+    /* On phones the questions are below and to the left of the reader. */
+    #faq:has(details[open]) .reader-head {
+      translate: 0 calc(-6px + var(--look) * 3px);
+      transform: rotate(calc(-7deg - var(--look) * 3deg));
+    }
+    #faq:has(details[open]) .pupil { translate: calc(-8px + var(--look) * 2px) calc(-3px + var(--look) * 2px) }
+  }
+  .hero, .spread, #walkthrough .spread, #quickstart > .spread, #faq .spread { grid-template-columns: minmax(0, 1fr) }
   .hero { gap: 1.2rem; min-height: 0; padding-block: clamp(1.55rem, 4.5svh, 3.6rem) 2.4rem }
   h1 { font-size: clamp(2.4rem, 12.5vw, 5rem) }
   .hero p { max-width: 45ch; margin: 1.65em 0 1.4em }
   figure { width: min(100%, 490px); margin: auto }
-  .spread, #quickstart .spread { gap: 3rem }
+  .spread { gap: 3rem }
   .pause { right: 0 }
   .log { width: 93%; max-width: 26rem; padding: 1.5em }
   .log img { top: -2.9em; right: 0 }
@@ -480,32 +666,32 @@ footer nav a { font-weight: 450 }
   .delivery-intro span { display: block }
   #walkthrough { padding-block: 2.5rem calc(2.5rem + var(--wave)) }
   .story { display: contents }
-  .story strong { display: none }
   .story h2 { grid-row: 1 }
   .story p { grid-row: 3; margin-top: .5em }
   .story a { margin-top: 0; justify-self: start }
   .player { grid-row: 2; border-width: 2px; box-shadow: 3px 4px 0 #533513 }
   #faq .spread > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0 }
   #faq h2 { text-align: left; font-size: clamp(1.85rem, 8.5vw, 2.85rem) }
-  #faq img { width: 36%; margin: 0 }
-  #faq .spread { min-height: 0; padding-top: 1.5rem; grid-template-rows: auto minmax(24rem, auto); gap: 1.25rem }
-  .architecture-map { max-width: 22rem }
-  #architecture [role="status"] { margin-block: .8em; font-size: .95em }
-  .trace { min-height: 44px; padding-block: .5em }
+  .reader { width: 36%; flex: none; margin: 0 }
+  #quickstart { padding-block: 2.5rem calc(2.5rem + var(--wave)) }
+  #quickstart > .spread { gap: 0 }
+  .terminal { grid-area: auto; margin-top: 5.75rem }
+  #faq .spread { min-height: 0; padding-block: 1.5rem calc(var(--wave) + 1.5rem); gap: .75rem }
+  #architecture { padding-top: 2.5rem }
+  .architecture-map { max-width: 20rem; margin-top: 1em }
+  .trace-caption { margin-top: .8em; padding-left: 0; font-size: .95em; text-align: left; gap: .5em }
+  .trace-caption p { min-height: 4.56em }
   .delivery-wide { display: none }
   .delivery-tall { display: block }
 }
 @media (max-width: 720px) {
-  .brand { width: min(39vw, 138px) }
-  header .external::after { display: none }
-  header .external { padding-right: 0 }
   nav { font-size: .96rem; gap: 1.1rem }
   .actions { gap: 1.25rem }
   figcaption { font-size: .94rem; gap: .32rem; padding-right: 1rem }
   #delivery { padding-left: .6rem; margin-left: .26rem }
   figcaption svg { width: 19px }
   .steps li { padding-left: 2.85em }
-  .steps li::before { font-size: 1.05em }
+  .steps { --marker: 1.05em }
   .steps + a { margin-left: 2.85em }
   h2 { font-size: clamp(2rem, 9.95vw, 2.85rem) }
   .delivery-intro { text-align: left }
@@ -513,22 +699,28 @@ footer nav a { font-weight: 450 }
   .log img { top: -2.6em; max-width: 7rem }
   .log h3 { font-size: 1.48em }
   .log li { padding-left: 2.35em }
-  .log strong { font-size: .94em }
+  .log li strong { font-size: .94em }
+  .outcome { font-size: .92em }
   summary { gap: .45em; font-size: .95em }
   .terminal { --inset: .85em }
-  .platforms { gap: 1.25em }
+  .platforms { gap: clamp(.5rem, 4vw, 1.25rem) }
   .platforms label { font-size: .94rem }
   footer .frame { grid-template-columns: 1fr auto; gap: 1.5rem .75rem }
+  .byline { grid-column: 1 / -1 }
   .footer-links { grid-area: 2 / 1 / 3 / -1; gap: .75rem }
+  .back { grid-area: 2 / 2 }
   footer nav { font-size: .95rem }
 }
-@media (width < 40rem) {
-  header nav { gap: clamp(.62rem, 3.5vw, 1.1rem) }
-  header nav.frame { column-gap: .85rem }
-  .github { padding: .3em .75em }
+@container (width < 21em) {
+  .scenarios span { display: none }
+}
+@container (width < 15em) {
+  .outcome strong { font-size: .9em; padding-inline: .45em }
 }
 @media (max-width: 380px) {
-  .architecture-map > svg { max-width: 16.5rem; margin-inline: auto }
+  header nav.frame { gap: .5rem }
+  .platforms { justify-content: space-between; gap: .25rem; padding-inline: .55em }
+  .platforms label { gap: .28em; padding-inline: 0 }
   .primary { padding: .62em .9em }
   .actions { gap: .88rem }
   figcaption { justify-content: flex-start; padding: 0; font-size: .88rem }
@@ -538,17 +730,9 @@ footer nav a { font-weight: 450 }
 }
 @media (max-height: 500px) and (min-width: 540px) and (max-width: 900px) {
   :root { --bar: 3.5rem }
-  header nav.frame { padding-top: 0; flex-wrap: nowrap; gap: 1rem }
-  header .brand { width: 110px; flex-shrink: 0 }
-  .chapters { order: 0; font-size: .875rem }
-  header .github { padding: 0 .6em; flex-shrink: 0 }
+  .chapters:popover-open { display: grid; grid-template-columns: 1fr 1fr; width: min(28rem, 100% - 2rem); column-gap: 1.5rem }
+  .chapters a:nth-child(2) { border: 0 }
   .player { width: min(100%, 95svh); justify-self: center }
   #walkthrough { scroll-margin-top: 0; padding-top: 1rem }
   .story h2 { font-size: 1.75rem }
-}
-@media (max-height: 500px) and (min-width: 540px) and (max-width: 639px) {
-  header nav.frame { gap: .6rem; padding-inline: .75rem }
-  header .brand { width: 92px }
-  .chapters { font-size: clamp(.8125rem, 2.4vw, .875rem) }
-  header .github { padding: 0 .5em }
 }

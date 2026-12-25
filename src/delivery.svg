@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="publisher">
+      <path d="M-45-36H40Q50-36 50-26V31Q50 40 40 40H-40Q-48 40-48 30Z" fill="var(--ink)"/>
+      <rect x="-51" y="-40" width="98" height="76" rx="9" fill="var(--white)"/>
+      <path d="M-51-19V-31Q-51-40-42-40H38Q47-40 47-31V-19Z" fill="#91bdff"/>
+      <path d="M-40-29h.2m9 0h.2m9 0h.2" stroke-width="5"/>
+      <path d="M-19-2L-31 8L-19 18M15-2L27 8L15 18M3-6L-7 22" stroke="var(--action)" stroke-width="6" fill="none"/>
+    </g>
+    <g id="api">
+      <g id="rack">
+        <path d="M-46-10L-35-21Q-33-24-27-24H31Q35-24 38-19L47-8V8H-46Z" fill="var(--honey)"/>
+        <rect x="-48" y="-11" width="96" height="31" rx="7" fill="var(--white)"/>
+        <circle cx="-33" cy="4" r="5" fill="#7cdcb4"/>
+        <path d="M-20 4H-9M19 0V8M26 0V8M33 0V8" fill="none" stroke-width="4"/>
+      </g>
+      <use href="#rack" y="19"/>
+      <use href="#rack" y="-15"/>
+    </g>
+    <g id="database">
+      <path d="M-41-30V29C-41 50 41 50 41 29V-30Z" fill="#91bdff"/>
+      <path d="M25-19V41Q41 37 41 29V-30Z" fill="var(--blue)" stroke="none"/>
+      <path d="M-41-11C-41 10 41 10 41-11M-41 9C-41 30 41 30 41 9" fill="none"/>
+      <ellipse cy="-30" rx="41" ry="15" fill="var(--sky)"/>
+      <path d="M-29-4v4m0 16v4m0 15v1" stroke="var(--white)" stroke-width="4" transform="translate(0 -3)"/>
+    </g>
+    <g id="worker">
+      <path d="M0-22V-40M-46-6Q-54-6-54 2V13Q-54 21-46 21H46Q54 21 54 13V2Q54-6 46-6Z" fill="var(--gold)"/>
+      <circle cy="-43" r="7" fill="var(--blue)"/>
+      <rect x="-44" y="-29" width="88" height="69" rx="21" fill="var(--honey)"/>
+      <rect x="-34" y="-16" width="68" height="42" rx="15" fill="var(--ink)"/>
+      <g fill="var(--white)" stroke="none">
+        <ellipse cx="-17" rx="4.5" ry="8"/>
+        <ellipse cx="17" rx="4.5" ry="8"/>
+      </g>
+      <path d="M-8 10Q0 19 8 10" fill="none" stroke="var(--white)"/>
+    </g>
+    <g id="mailbox">
+      <path d="M-7 15H7V42H-7Z" fill="var(--honey)"/>
+      <path d="M-21-31H20Q47-31 47-4V23H-46V-4Q-46-31-21-31Z" fill="#91bdff"/>
+      <path d="M-46 23V-4C-46-39 3-39 3-4V23Z" fill="var(--night)"/>
+      <path d="M-46 21L-60 31Q-64 36-56 36H-17Q-10 36-7 32L3 23Z" fill="var(--sky)"/>
+    </g>
+    <g id="letter" transform="rotate(-10 -28 9)">
+      <rect x="-53" y="-6" width="47" height="29" rx="3" fill="var(--white)"/>
+      <path d="M-52-4L-32 11Q-30 13-27 11L-7-4" fill="none" stroke-width="2.5"/>
+    </g>
+    <marker id="route-arrow" markerWidth="14" markerHeight="16" refX="7" refY="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M3 2L10 8L3 14" fill="none" stroke="#656174" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+</svg>

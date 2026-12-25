@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ExternalLink from "./ExternalLink";
 
 const videoId = import.meta.env.VITE_WILLOW_BOOKS_YOUTUBE_ID?.trim();
@@ -6,15 +6,16 @@ const hasVideo = Boolean(videoId && /^[\w-]{11}$/.test(videoId));
 const title = `Willow Books ${hasVideo ? "walkthrough" : "preview"}`;
 
 export default function Walkthrough({ guide }: { guide: string }) {
-  const [status, setStatus] = useState<"ready" | "started" | "failed">("ready");
+  const [status, setStatus] = useState<"static" | "ready" | "started" | "failed">("static");
   const preview = useRef<HTMLVideoElement>(null);
+  // Keep native controls for the prerendered page until the poster button works.
+  useEffect(() => setStatus("ready"), []);
   return (
     <section id="walkthrough">
       <div className="frame spread">
         <div className="story">
-          <strong>Video {hasVideo ? "walkthrough" : "preview"}</strong>
-          <h2>Willow Books</h2>
-          <p>See what happens when a bookstore submits the same order twice, then follow a failed webhook through a retry.</p>
+          <h2>Two requests. <span>One event.</span></h2>
+          <p>Willow Books submits an order twice with the same key. See why that creates one event, then follow a failed webhook through a retry.</p>
           <ExternalLink className="text-link external" href={guide}>Dashboard guide</ExternalLink>
         </div>
         <div className="player">
@@ -28,16 +29,17 @@ export default function Walkthrough({ guide }: { guide: string }) {
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
-            ) : <img src="/images/willow-poster.webp" alt="" width="1280" height="720" loading="lazy" />
+            ) : <img src="/images/bookshop.svg" alt="Willow Books" width="960" height="540" loading="lazy" />
           ) : (
             <video
               ref={preview}
               aria-label={title}
               src="/willow-preview.mp4"
-              controls
+              controls={status === "static" || status === "started"}
+              tabIndex={status === "ready" || status === "failed" ? -1 : 0}
               playsInline
               preload="none"
-              poster="/images/willow-poster.webp"
+              poster="/images/bookshop.svg"
               onPlay={() => setStatus("started")}
               onError={() => setStatus("failed")}
             />
@@ -52,9 +54,11 @@ export default function Walkthrough({ guide }: { guide: string }) {
                 void video.play().catch(() => setStatus("failed"));
               }
             }}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-                <path d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/>
-              </svg>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                  <path d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/>
+                </svg>
+              </span>
             </button>
           )}
           {!hasVideo && status === "ready" && <span className="duration">0:20</span>}

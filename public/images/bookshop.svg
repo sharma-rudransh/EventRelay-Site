@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="#fff9ee" stroke="#191926" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="shop">
+      <path d="M103 466V81H857V466" fill="#ffdb85"/>
+      <path d="M103 157H857V222L103 201Z" fill="#e9a650" stroke="none"/>
+      <path d="M103 458H857V483H103Z" fill="#4967ed"/>
+      <path d="M142 187H388V401H142Z" fill="#202345"/>
+      <path d="M158 205H372V384H158Z" fill="#fff1cf"/>
+      <path d="M130 390H397V412H130Z" fill="#fff9ee"/>
+      <path d="M572 187H818V401H572Z" fill="#202345"/>
+      <path d="M588 205H802V384H588Z" fill="#fff1cf"/>
+      <path d="M563 390H830V412H563Z" fill="#fff9ee"/>
+      <path d="M430 180H530V480H430Z" fill="#4967ed"/>
+      <path d="M410 179H550V484H410Z" fill="#334dcc"/>
+      <path d="M428 191H532V362H428Z" fill="#91bdff"/>
+      <path d="M431 344L530 224V258L444 359H431ZM466 359L530 283V294L475 359Z" fill="#d9edff" stroke="none"/>
+      <path d="M431 388H530V459H431Z" fill="#4967ed"/>
+      <circle cx="529" cy="374" r="9" fill="#ffdb85"/>
+      <path d="M389 477H571V493H389Z"/>
+      <path d="M369 493H591V509H369Z"/>
+    </g>
+    <g id="awning" stroke-width="4">
+      <path d="M0 0H60V22C60 60 0 60 0 22Z"/>
+    </g>
+    <g id="stack" stroke-width="4">
+      <path d="M-47 0Q-58-10-47-21H46V0Z" fill="#4967ed"/>
+      <path d="M-34-11H35" stroke="#fff9ee" stroke-width="3"/>
+      <path d="M-39-21V-41H44Q54-31 44-21Z" fill="#ff9183"/>
+      <path d="M-31-34V-28M-23-34V-28"/>
+      <path d="M-42-41Q-51-52-42-62H32V-41Z" fill="#ffdb85"/>
+    </g>
+    <g id="plant">
+      <path d="M-7 0Q-75-30-55-63Q-33-84-9-26Q-50-106-16-123Q23-137 9-48Q32-100 54-86Q78-61 14 0Z" fill="#7cdcb4"/>
+      <path d="M0 0L-10-80M-31-42L0 0L37-58" stroke-width="4" fill="none"/>
+      <path d="M-42-6L-32 51H33L42-6Z" fill="#fa6243"/>
+      <path d="M-48-14H47V4H-48Z" fill="#ff9183"/>
+    </g>
+    <g id="spark" fill="#ffdb85" stroke="none">
+      <path d="M0-24Q3-2 20 0Q4 3 0 24Q-3 3-20 0Q-4-3 0-24Z"/>
+    </g>
+    <g id="paw" fill="#fffefa" stroke-width="4">
+      <path d="M-25 0Q-24-17-12-15Q0-26 12-15Q26-17 25 1Q24 14 13 13Q3 23-9 15Q-26 18-25 0Z"/>
+      <path d="M-9 14L-9 4M12 13L12 4" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#d9edff" stroke="none" d="M0 0H960V540H0Z"/>
+  <path stroke="none" fill="#fffefa" d="M0 135Q24 125 34 145Q68 70 112 144V178H0ZM825 215Q833 140 885 169Q901 122 960 136V235Z"/>
+  <path d="M0 466H960V550H0Z"/>
+  <ellipse cx="480" cy="490" rx="454" ry="16" fill="#191926" stroke="none"/>
+  <use href="#shop"/>
+  <use href="#plant" transform="translate(84 442)"/>
+  <use href="#plant" transform="translate(873 443) scale(-1 1)"/>
+  <!-- The bookshop windows -->
+  <g transform="translate(282 305) rotate(-6)">
+    <path d="M-61 84Q-45 24 0 25Q44 24 58 84Z" fill="#191926"/>
+    <path d="M-69 0L-67-67Q-67-75-59-69L-29-43Q3-54 25-41L60-70Q68-76 68-65L68-3Q81 48 2 52Q-77 53-69 0Z" fill="#191926"/>
+    <path d="M-57-50L-38-34L-57-20ZM38-33L58-51L57-17Z" fill="#ff9183" stroke="none"/>
+    <g stroke="none" fill="#fffefa">
+      <ellipse cx="-13" cy="-6" rx="15" ry="22"/>
+      <ellipse cx="19" cy="-6" rx="15" ry="22"/>
+      <path d="M-24 28Q-17 5 4 16Q24 6 32 27Q24 51 1 48Q-21 50-24 28Z"/>
+    </g>
+    <path d="M-1 15L10 15L5 20ZM5 20Q-1 34-10 26M5 20Q8 34 20 25M-60 4L-84-3M-61 14L-83 19M61 5L84-2M61 15L82 21" fill="none" stroke-width="3.5"/>
+    <ellipse cx="-6" cy="-4" rx="5" ry="10" fill="#191926"/>
+    <ellipse cx="26" cy="-4" rx="5" ry="10" fill="#191926"/>
+  </g>
+  <use href="#stack" transform="translate(198 386) scale(.84)"/>
+  <use href="#paw" transform="translate(278 388)"/>
+  <use href="#paw" transform="translate(342 388)"/>
+  <g transform="translate(683 312) rotate(6)">
+    <path d="M-45 34Q-63 50-56 81H52Q56 43 37 28Z" fill="#ffb927"/>
+    <path d="M-39 35Q1 57 44 31L40 52Q-4 71-43 51Z" fill="#4967ed"/>
+    <path d="M-27-58Q-75-88-88-17Q-83 22-54-17Z" fill="#191926"/>
+    <path d="M-64 4Q-60-77 2-73Q66-71 59 5Q54 51 1 50Q-64 53-64 4Z" fill="#ffb927"/>
+    <path d="M35-58C75-85 106 18 78 22Q48 24 35-58Z" fill="#191926"/>
+    <ellipse cx="-37" cy="-19" rx="16" ry="24"/>
+    <ellipse cx="-5" cy="-19" rx="16" ry="24"/>
+    <ellipse cx="-44" cy="-16" rx="5" ry="10" fill="#191926"/>
+    <ellipse cx="-12" cy="-16" rx="5" ry="10" fill="#191926"/>
+    <path d="M-53-10Q-83-13-77 13Q-54 63-13 48Q32 42 24 12Q18-14-11-7Z"/>
+    <path d="M-69-12Q-62-23-44-8Q-38 2-62 5Q-76 0-69-12Z" fill="#191926"/>
+    <path d="M-45 21Q-24 28-8 11Q-21 44-37 27Z" fill="#ff9183" stroke-width="4"/>
+  </g>
+  <use href="#stack" transform="translate(755 387) scale(-.9 .9)"/>
+  <use href="#paw" transform="translate(624 388)"/>
+  <use href="#paw" transform="translate(683 388)"/>
+  <!-- Striped canvas and scalloped hem -->
+  <path d="M103 102H857L900 161H60Z"/>
+  <path d="M103 102H157L120 161H60ZM211 102H265L240 161H180ZM318 102H372L360 161H300ZM426 102H480V161H420ZM534 102H588L600 161H540ZM642 102H696L720 161H660ZM749 102H803L840 161H780Z" fill="#ff7054" stroke-width="4"/>
+  <g fill="#ff7054">
+    <use href="#awning" x="60" y="161"/><use href="#awning" x="180" y="161"/><use href="#awning" x="300" y="161"/><use href="#awning" x="420" y="161"/><use href="#awning" x="540" y="161"/><use href="#awning" x="660" y="161"/><use href="#awning" x="780" y="161"/>
+  </g>
+  <use href="#awning" x="120" y="161"/><use href="#awning" x="240" y="161"/><use href="#awning" x="360" y="161"/><use href="#awning" x="480" y="161"/><use href="#awning" x="600" y="161"/><use href="#awning" x="720" y="161"/><use href="#awning" x="840" y="161"/>
+  <rect x="93" y="24" width="774" height="87" rx="13" fill="#2a46cf"/>
+  <use href="#spark" x="166" y="68"/><use href="#spark" x="794" y="68"/>
+  <g transform="translate(228 47)" stroke="#fff9ee" stroke-width="9" fill="none">
+    <path d="M0 0L8 41L20 12L32 41L40 0M58 0V41M79 0V41H103M119 0V41H143"/>
+    <ellipse cx="172" cy="20" rx="17" ry="21"/>
+    <path d="M204 0L212 41L224 12L236 41L244 0M286 41V0H301C321 0 321 20 301 20H286H303C324 20 324 41 303 41Z"/>
+    <ellipse cx="350" cy="20" rx="17" ry="21"/>
+    <ellipse cx="400" cy="20" rx="17" ry="21"/>
+    <path d="M436 0V41M464 0L437 23L465 41M509 4C486-10 467 15 494 20C522 25 510 51 482 37"/>
+  </g>
+</svg>

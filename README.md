@@ -32,11 +32,12 @@ Restart Vite or rebuild after changing the ID. The inline player shows a 20-seco
 
 ## Edit the site
 
-- `src/App.tsx` holds the page copy, project links and demo commands.
-- `src/Architecture.tsx` draws the desktop and mobile delivery paths described in the [architecture guide](https://github.com/sharma-rudransh/EventRelay/blob/main/docs/architecture.md).
+- `src/App.tsx` holds the page copy, project links and demo commands. The attempt history compares two [Failure Lab examples](https://github.com/sharma-rudransh/EventRelay/blob/main/docs/dashboard.md#failure-lab-and-inbox) locally, without sending requests.
+- `src/Architecture.tsx` uses the original illustrations in `src/delivery.svg` to show the [delivery paths](https://github.com/sharma-rudransh/EventRelay/blob/main/docs/architecture.md). The example loops while visible, pauses offscreen and starts still with reduced motion.
 - `src/alley-pals.svg`, `src/motion.ts` and `src/AlleyPals.tsx` draw and animate the hero. The animation pauses offscreen and starts still for visitors who prefer reduced motion.
-- `src/Walkthrough.tsx` contains the inline video and its YouTube fallback link. The duplicate submission and Failure Lab tests are separate events.
+- `src/Walkthrough.tsx` contains the inline video and its YouTube fallback link. `public/images/bookshop.svg` is the video cover. `src/willow.svg` is the reading cat in the FAQ. The duplicate submission and Failure Lab tests are separate events.
 - `public/wordmark.svg` and `public/mark.svg` are the Sunday wordmark and favicon. The local fonts have their licenses in `public/fonts/`.
+- The GitHub, LinkedIn, email, Apple, Windows and Tux icons are from [Bootstrap Icons](https://icons.getbootstrap.com/). Their MIT license is in `public/images/brands/LICENSE.txt`.
 - The production build includes `THIRD-PARTY-NOTICES.txt` for React, React DOM, Scheduler, Tailwind CSS and Vite.
 
 Keep recordings, private assets and review captures outside `public/`. Vite copies that folder into every build.
