@@ -10,7 +10,7 @@ export default function Walkthrough({ guide }: { guide: string }) {
   const preview = useRef<HTMLVideoElement>(null);
   return (
     <section id="walkthrough">
-      <div className="spread">
+      <div className="frame spread">
         <div className="story">
           <strong>Video {hasVideo ? "walkthrough" : "preview"}</strong>
           <h2>Willow Books</h2>

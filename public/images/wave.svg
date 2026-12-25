@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 70" preserveAspectRatio="none">
-  <path fill="#fff9ee" d="M0 35C261 109 495 5 719 21S1156 94 1440 1V70H0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+  <!-- Six 70-unit silhouettes, in page order. -->
+  <path d="M0 35C261 109 495 5 719 21S1156 94 1440 1V70H0Z"/>
+  <path transform="translate(0 70)" d="M0 61C340 46 410 -24 872 17S1220 66 1440 42V70H0Z"/>
+  <path transform="translate(0 140)" d="M0 58C470 69 610 44 873 17S1270 8 1440 40V70H0Z"/>
+  <path transform="translate(0 210)" d="M0 9C388 4 512 85 939 56S1260 4 1440 23V70H0Z"/>
+  <path transform="translate(0 280)" d="M0 21C390 120 956 -49 1440 28V70H0Z"/>
+  <path transform="translate(0 350)" d="M0 20C224 104 390 29 784 12S1178 76 1440 42V70H0Z"/>
 </svg>

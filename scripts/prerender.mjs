@@ -6,7 +6,20 @@ import { createServer } from "vite";
 const vite = await createServer({ mode: "production", server: { middlewareMode: true, hmr: false, watch: null } });
 try {
   const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
-  const html = await readFile("dist/index.html", "utf8");
+  let html = await readFile("dist/index.html", "utf8");
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const site = vite.config.env.VITE_SITE_URL?.trim() || (host && `https://${host}`);
+  if (site) {
+    const url = new URL(site);
+    if (!["http:", "https:"].includes(url.protocol) || url.href !== `${url.origin}/`) {
+      throw new Error("VITE_SITE_URL must be the public site origin, without a path");
+    }
+    // Link preview crawlers need absolute URLs in the initial HTML.
+    html = html.replaceAll('content="/og.png"', `content="${url.href}og.png"`)
+      .replace("</head>", `<link rel="canonical" href="${url.href}" />
+    <meta property="og:url" content="${url.href}" />
+  </head>`);
+  }
   const root = '<div id="root"></div>';
   if (!html.includes(root)) throw new Error("Missing React root");
   const content = renderToString(createElement(App));

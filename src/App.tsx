@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import AlleyPals from "./AlleyPals";
 import Architecture from "./Architecture";
 import ExternalLink from "./ExternalLink";
@@ -6,12 +6,6 @@ import Walkthrough from "./Walkthrough";
 
 const repo = "https://github.com/sharma-rudransh/EventRelay";
 const docs = `${repo}/blob/main/docs`;
-const release = `${repo}/releases/tag/v1.0.0`;
-const commands = [
-  ["git", `clone ${repo}.git`],
-  ["cd", "EventRelay"],
-  ["npm", "run demo"],
-];
 
 function Header() {
   useEffect(() => {
@@ -109,90 +103,94 @@ function Delivery() {
 }
 
 function Quickstart() {
-  const [copy, setCopy] = useState("Copy commands");
+  const [platform, setPlatform] = useState("macOS");
+  const windows = platform === "Windows";
+  const commands = [
+    ["git", `clone ${repo}.git`],
+    ["cd", "EventRelay"],
+    [windows ? "npm.cmd" : "npm", "run demo"],
+  ];
+  const [feedback, setFeedback] = useState<{ line: number; copied: boolean } | null>(null);
   useEffect(() => {
-    if (copy !== "Copied") return;
-    const timer = setTimeout(() => setCopy("Copy commands"), 2200);
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), feedback.copied ? 2000 : 5000);
     return () => clearTimeout(timer);
-  }, [copy]);
-  async function copyCommands() {
+  }, [feedback]);
+
+  async function copyCommand(line: number) {
     try {
-      await navigator.clipboard.writeText(commands.map(parts => parts.join(" ")).join("\n"));
-      setCopy("Copied");
+      await navigator.clipboard.writeText(commands[line].join(" "));
+      setFeedback({ line, copied: true });
     } catch {
-      setCopy("Select the commands to copy");
+      setFeedback({ line, copied: false });
     }
   }
   return (
     <section id="quickstart">
-      <div className="frame spread">
+      <div id="publish" className="frame spread">
         <div>
           <h2>Run it locally<span>.</span></h2>
-          <p>The demo publishes a test order twice, checks for one delivery, then removes its containers, volumes and app image.</p>
+          <p>The demo submits the same order twice. You should see one delivery before the demo removes its containers, volumes and app image.</p>
           <ul className="requirements">
+            <li>Git</li>
             <li>Node.js 24.20+ (24.x)</li>
-            <li>Docker running with Compose support for <code>up --wait <span className="whitespace-nowrap">--wait-timeout</span></code></li>
+            <li>Docker running with Compose support for <code>up <span className="whitespace-nowrap">--wait</span> <span className="whitespace-nowrap">--wait-timeout</span></code></li>
           </ul>
           <ExternalLink className="text-link external" href={`${docs}/quickstart.md`}>Full quickstart</ExternalLink>
         </div>
-        <div>
-          <div className="terminal">
-            <div className="flex flex-wrap items-center justify-between gap-x-4">
-              <b>Terminal</b>
-              <button className="copy" onClick={copyCommands} aria-live="polite">
-                <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7">
-                  {copy === "Copied" ? <path d="m3 10 5 5 9-10" /> : (
-                    <><rect x="7" y="7" width="10" height="11" rx="2" /><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" /></>
-                  )}
-                </svg>
-                {copy}
-              </button>
-            </div>
-            <pre><code>{commands.map(([command, args], i) => (
-              <span key={command}>{i > 0 && "\n"}<b>{command}</b> {args}</span>
-            ))}</code></pre>
-          </div>
-          <p className="powershell">In PowerShell, use <code>npm.cmd run demo</code> for the last line.</p>
-        </div>
-        <div className="results">
-          <h3>What a successful run prints</h3>
-          <dl>
-            <div><dt><code>publish HTTP 202</code></dt><dd>EventRelay saved the order event.</dd></div>
-            <div><dt><code>same-key retry HTTP 200</code></dt><dd>The second publish returned the same event ID.</dd></div>
-            <div><dt><code>receiver HTTP 200</code></dt><dd>The test receiver acknowledged the delivery.</dd></div>
-          </dl>
-          <Publish />
+        <div className="terminal">
+          <fieldset className="platforms">
+            <legend className="sr-only">Operating system</legend>
+            {["macOS", "Windows", "Linux"].map(os => (
+              <label key={os}>
+                <input type="radio" name="platform" className="sr-only" value={os}
+                  checked={platform === os} onChange={() => { setPlatform(os); setFeedback(null); }} />
+                {os}
+              </label>
+            ))}
+          </fieldset>
+          <p key={platform} className="shell-hint">Run one line at a time in {windows ? "PowerShell" : platform === "macOS" ? "Terminal" : "your terminal"}.</p>
+          <ol>
+            {commands.map(([command, args], i) => {
+              const copied = feedback?.line === i && feedback.copied;
+              return (
+                <li key={command}>
+                  <code><b>{command}</b> {args.split(/\/(?=\w)/).map((part, index) => (
+                    <span key={part}>{index > 0 && <>/<wbr /></>}{part}</span>
+                  ))}</code>
+                  <button className="copy" onClick={() => copyCommand(i)} data-copied={copied}
+                    aria-label={`Copy command ${i + 1}: ${command} ${args}`} title={copied ? "Copied" : "Copy command"}>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      {copied ? <path d="m3 10 5 5 9-10" /> : (
+                        <><rect x="7" y="7" width="10" height="11" rx="2" /><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" /></>
+                      )}
+                    </svg>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <span role="status" className={feedback?.copied === false ? "copy-error" : "sr-only"}>
+            {feedback && (feedback.copied ? `Command ${feedback.line + 1} copied.` : `Copy unavailable. Select command ${feedback.line + 1} and copy it manually.`)}
+          </span>
+          <noscript>For Windows PowerShell use <code>npm.cmd run demo</code> as the last command.</noscript>
         </div>
       </div>
     </section>
   );
 }
 
-function Publish() {
+function Question({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details>
-      <summary>Publish an event with the API</summary>
-      <div className="spread" id="publish">
-        <div>
-          <p>To try your own requests, follow the <ExternalLink href={`${repo}#run-locally`}>persistent setup</ExternalLink>. Enable an <code>order.created</code> subscription and set <code>EVENTRELAY_PUBLISH_KEY</code> in your shell to a key with <code>events:publish</code> access.</p>
-          <p>From the EventRelay checkout, run this example twice. The first request returns <code>202</code>. The second returns <code>200</code> with the original event ID.</p>
-          <pre><code>node examples/publish.mjs order-42-created-v1</code></pre>
-          <ExternalLink className="text-link external" href={`${docs}/api.md`}>API reference</ExternalLink>
-        </div>
-        <div className="request">
-          <h3><code>POST</code> <code>/v1/events</code></h3>
-          <pre><code>{`Idempotency-Key: order-42-created-v1
-Content-Type: application/json
-
-{
-  "type": "order.created",
-  "data": {
-    "orderId": "order-42"
-  }
-}`}</code></pre>
-          <p>The example script adds your bearer token. Keep it out of the JSON body and your source files.</p>
-        </div>
-      </div>
+    <details name="faq" onToggle={async event => {
+      const item = event.currentTarget;
+      if (!item.open) return;
+      // Wait for the row to grow before checking whether the answer fits.
+      await Promise.allSettled(item.getAnimations().map(animation => animation.finished));
+      if (item.open && item.getBoundingClientRect().bottom > 0) item.scrollIntoView({ block: "nearest" });
+    }}>
+      <summary>{title}</summary>
+      <div className="answer">{children}</div>
     </details>
   );
 }
@@ -210,44 +208,23 @@ function Questions() {
           if (!question || question.open) return;
           const previous = currentTarget.querySelector<HTMLDetailsElement>("details[open]");
           if (previous) previous.open = false;
-          // Wait for the browser to expand the answer before measuring what fits.
-          requestAnimationFrame(() => question.scrollIntoView({ block: "nearest", behavior: "instant" }));
         }}>
-          <details name="faq">
-            <summary>What’s a webhook?</summary>
+          <Question title="What’s a webhook?">
             <p>It’s an HTTP request one app sends to another when something happens. For example, a bookstore can tell its warehouse about a new order without the warehouse repeatedly checking for orders.</p>
-          </details>
-          <details name="faq">
-            <summary>What does EventRelay add?</summary>
-            <p>Your app publishes once. EventRelay handles signing, sending and retrying for each subscribed endpoint. An event describes what happened, a delivery belongs to one subscription, and an attempt is one try at that delivery.</p>
-          </details>
-          <details name="faq">
-            <summary>Can I keep the dashboard after the demo?</summary>
+          </Question>
+          <Question title="Can I keep the dashboard after the demo?">
             <p>The demo cleans up automatically. To keep a local account and delivery history, run <code>./bootstrap.sh</code> on Linux or macOS, or <code>.\bootstrap.ps1</code> in Windows PowerShell. Follow the prompts, then sign in at <code>http://127.0.0.1:3000</code>.</p>
-          </details>
-          <details name="faq">
-            <summary>Why did I get a 202 but no delivery?</summary>
+          </Question>
+          <Question title="Why did I get a 202 but no delivery?">
             <p>The API accepts events even if no subscription matches. In Events, look up the event ID. If there are no deliveries, check that the subscription matched the event type and was enabled when you published. Enabling it later won’t send past events.</p>
-          </details>
-          <details name="faq">
-            <summary>Can the same order arrive twice?</summary>
+          </Question>
+          <Question title="Can the same order arrive twice?">
             <p>Yes. If the receiver saves an order but its reply gets lost, EventRelay can retry. Record <code>X-EventRelay-Delivery-Id</code> in the same transaction as the order update. Acknowledge a repeated ID without applying the update again.</p>
-            <p>Publishing has a separate safeguard. While the event is retained, the same organization, idempotency key and payload return the original event ID. Changing the payload under that key returns <code>409</code>.</p>
-          </details>
-          <details name="faq">
-            <summary>Which failures trigger a retry?</summary>
-            <p>Timeouts, connection errors, <code>408</code>, <code>425</code>, <code>429</code> and <code>5xx</code> responses can trigger retries. The first wait is normally half a second to one second. Later waits grow, and new attempts must start within two hours.</p>
-            <ExternalLink className="text-link external" href={`${docs}/operations.md#retries-and-dead-letters`}>Retry policy</ExternalLink>
-          </details>
-          <details name="faq">
-            <summary>How do I recover a failed delivery?</summary>
-            <p>A permanent rejection such as <code>410</code> stops automatic retries. Fix the receiver first. In the dashboard, open Inbox, select the dead letter and replay it as an owner. The replay keeps the original destination and delivery ID.</p>
-          </details>
-          <details name="faq">
-            <summary>Can I send webhooks to my own server?</summary>
+          </Question>
+          <Question title="Can I send webhooks to my own server?">
             <p>Yes. The operator approves the HTTPS hostname. An owner then proves control of the URL, installs the signing key and activates the endpoint with a signed test. Your server should verify each signature and timestamp before processing the request.</p>
             <ExternalLink className="text-link external" href={`${docs}/receiver-verification.md`}>Connect a receiver</ExternalLink>
-          </details>
+          </Question>
         </div>
       </div>
     </section>
@@ -260,12 +237,15 @@ export default function App() {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
-        target.classList.add("revealed");
+        target.classList.replace("awaiting-reveal", "revealed");
         observer.unobserve(target);
       }
     }, { rootMargin: "0px 0px 8px" });
-    document.querySelectorAll(".delivery-intro, .log, .steps li, #walkthrough, #quickstart .spread > div, #architecture, #faq .spread > div, footer .frame")
-      .forEach(el => observer.observe(el));
+    document.querySelectorAll(".delivery-intro, .log, .steps li, #walkthrough .spread, #quickstart .spread > div, #architecture, #faq .spread > div, footer .frame")
+      .forEach(el => {
+        el.classList.add("awaiting-reveal");
+        observer.observe(el);
+      });
     return () => observer.disconnect();
   }, []);
 
@@ -304,7 +284,6 @@ export default function App() {
           <h2>Inside EventRelay</h2>
           <p>PostgreSQL doubles as the delivery queue. The API saves the event and schedules its deliveries in one transaction, so there’s no separate message broker to run.</p>
           <Architecture />
-          <p>Workers claim due deliveries and record each attempt in PostgreSQL. If receiver B times out, a worker can retry B without sending another request to A.</p>
           <ExternalLink className="text-link external" href={`${docs}/architecture.md`}>Read the full architecture</ExternalLink>
         </section>
         <Questions />
@@ -314,20 +293,22 @@ export default function App() {
           <div className="byline">
             <img src="/wordmark.svg" alt="EventRelay" width="188" height="60" />
             <p>Self-hosted webhook delivery built with TypeScript and PostgreSQL.</p>
-            <ExternalLink className="credit" href="https://github.com/sharma-rudransh">Built by Rudransh Sharma</ExternalLink>
+            <p className="credit">Built by Rudransh Sharma</p>
           </div>
-          <nav aria-label="Guides">
-            <strong>Guides</strong>
-            <ExternalLink href={`${docs}/quickstart.md`}>Quickstart</ExternalLink>
-            <ExternalLink href={`${docs}/dashboard.md`}>Dashboard</ExternalLink>
-            <ExternalLink href={`${docs}/api.md`}>API guide</ExternalLink>
-          </nav>
-          <nav aria-label="Project resources">
-            <strong>Project</strong>
-            <ExternalLink href={repo}>Source code</ExternalLink>
-            <ExternalLink href={`${docs}/architecture.md`}>Architecture</ExternalLink>
-            <ExternalLink href={release}>Release v1.0.0</ExternalLink>
-          </nav>
+          <div className="footer-links">
+            <nav aria-label="Project resources">
+              <strong>Resources</strong>
+              <ExternalLink href={`${docs}/api.md`}>API reference</ExternalLink>
+              <ExternalLink href={`${docs}/operations.md`}>Operations guide</ExternalLink>
+              <ExternalLink href={`${repo}/releases`}>Releases</ExternalLink>
+            </nav>
+            <nav aria-label="Contact Rudransh">
+              <strong>Connect</strong>
+              <ExternalLink href="https://github.com/sharma-rudransh">GitHub profile</ExternalLink>
+              <ExternalLink href="https://www.linkedin.com/in/rudransh-sharma-860489338">LinkedIn</ExternalLink>
+              <a href="mailto:rudransh.sharma.in@gmail.com">Email</a>
+            </nav>
+          </div>
           <a className="back" href="#top" aria-label="Back to top" />
         </div>
       </footer>

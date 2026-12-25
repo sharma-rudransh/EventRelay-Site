@@ -1,6 +1,6 @@
 # EventRelay website
 
-This is the one-page guide to [EventRelay](https://github.com/sharma-rudransh/EventRelay), a self-hosted webhook delivery service. It runs independently of the API, database and workers. The quickstart explains the disposable demo output. The publish example requires a [persistent installation](https://github.com/sharma-rudransh/EventRelay#run-locally).
+This is the one-page guide to [EventRelay](https://github.com/sharma-rudransh/EventRelay), a self-hosted webhook delivery service. It runs independently of the API, database and workers. The quickstart covers the disposable demo. See the [full docs](https://github.com/sharma-rudransh/EventRelay/tree/main/docs) for persistent setup and API examples.
 
 ## Run the website
 
@@ -21,6 +21,8 @@ npm run preview
 ```
 
 The build checks TypeScript, bundles React and Tailwind CSS, then renders the page into `dist/index.html`. Serve `dist/` at the root of a static host. The text, links, illustrations and walkthrough examples work without JavaScript.
+
+Before hosting, set `VITE_SITE_URL` to the public origin (including `https://`) and rebuild. The build uses `VERCEL_PROJECT_PRODUCTION_URL` when available as a fallback. Otherwise links stay root-relative for local previews. The canonical URL, Open Graph and X card tags are in the initial HTML. The 1200 × 630 share image is `public/og.png`.
 
 ## Connect the Willow Books walkthrough
 
